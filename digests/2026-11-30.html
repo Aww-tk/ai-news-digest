@@ -1,0 +1,247 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AIニュースダイジェスト 2026-11-30</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+JP:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f3f5f9;--card:#fff;--ink:#0f172a;--ink2:#334155;--muted:#64748b;--line:#e3e8ef;
+  --brand:#4f46e5;--brand-soft:#eef0ff;--pick:#e11d48;--pick-soft:#ffe9ee;
+  --font:"Inter","Noto Sans JP",system-ui,-apple-system,"Hiragino Kaku Gothic ProN",Meiryo,sans-serif}
+@media (prefers-color-scheme:dark){:root{--bg:#0a0f1c;--card:#111827;--ink:#e7ebf3;--ink2:#c3cad8;
+  --muted:#8c98ad;--line:#1f2937;--brand:#8b93ff;--brand-soft:#1b1f3d;--pick:#fb7185;--pick-soft:#3a1420}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);line-height:1.75;
+  -webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+
+/* ---- phone-first: sidebar and main dissolve into one column ---- */
+.layout{display:flex;flex-direction:column;max-width:720px;margin:0 auto;padding:0 16px 80px}
+.side,.main{display:contents}
+.hd{order:0;padding:28px 2px 14px}
+.tldr{order:1}
+.chips{order:2}
+.groups{order:3}
+footer{order:4}
+.pc{display:none!important}
+
+.brand{display:flex;align-items:center;gap:8px;font-size:12px;font-weight:700;letter-spacing:.12em;color:var(--brand)}
+.brand i{width:8px;height:8px;border-radius:50%;background:var(--brand)}
+.hd h1{font-size:26px;line-height:1.35;margin:8px 0 4px;font-weight:800}
+.meta{font-size:13px;color:var(--muted)}
+
+.tldr{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 18px 8px;
+  box-shadow:0 1px 2px rgba(15,23,42,.04)}
+.tldr h2{font-size:13px;margin:0 0 6px;color:var(--brand);letter-spacing:.06em}
+.tldr ul{list-style:none;margin:0;padding:0}
+.tldr li{border-top:1px solid var(--line)}
+.tldr li:first-child{border-top:0}
+.hl{display:grid;grid-template-columns:22px 1fr;gap:6px;padding:9px 0;font-size:14.5px;line-height:1.65}
+.hl::before{content:"";width:16px;height:16px;margin-top:4px;border-radius:50%;
+  background:var(--brand-soft) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4.5 8.2l2.2 2.2 4.8-4.8' fill='none' stroke='%236366f1' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/16px no-repeat}
+a.hl:hover strong{color:var(--brand)}
+
+.chips{position:sticky;top:0;z-index:5;display:flex;gap:8px;overflow-x:auto;margin:10px -16px 0;
+  padding:14px 16px;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);
+  scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit;
+  font-size:13px;font-weight:600;padding:6px 12px;border-radius:999px;cursor:pointer}
+.chip b{font-weight:600;color:var(--muted);margin-left:4px}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--card);border-color:var(--ink)}
+.chip[aria-pressed=true] b{color:inherit;opacity:.7}
+.chip.pick[aria-pressed=true]{background:var(--pick);border-color:var(--pick);color:#fff}
+
+.grp{margin-top:18px}
+.grp[hidden]{display:none}
+.grp-h{display:flex;align-items:baseline;gap:8px;margin:0 2px 10px;font-size:15px;font-weight:800}
+.grp-h span{font-size:12px;font-weight:600;color:var(--muted)}
+.list{display:grid;gap:10px}
+details{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;
+  scroll-margin-top:72px;transition:border-color .2s,box-shadow .2s}
+details[hidden]{display:none}
+summary{list-style:none;cursor:pointer;padding:14px 16px;display:grid;gap:6px}
+summary::-webkit-details-marker{display:none}
+.row-meta{display:flex;align-items:center;gap:8px;font-size:11.5px;font-weight:700;color:var(--muted)}
+.num{font-variant-numeric:tabular-nums;color:var(--muted);font-weight:600}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--accent)}
+.badge{color:var(--pick);background:var(--pick-soft);padding:1px 7px;border-radius:6px;font-size:11px}
+.row-meta .dom{margin-left:auto;font-weight:500}
+summary h3{margin:0;font-size:16px;line-height:1.5;font-weight:700}
+.preview{margin:0;font-size:13.5px;color:var(--muted);display:-webkit-box;-webkit-line-clamp:2;
+  -webkit-box-orient:vertical;overflow:hidden}
+details[open] .preview{display:none}
+.more{padding:0 16px 16px}
+.more p{margin:0 0 14px;font-size:14.5px;color:var(--ink2)}
+.btns{display:flex;flex-wrap:wrap;gap:8px}
+.btn{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:600;padding:8px 12px;
+  border-radius:10px;background:var(--brand-soft);color:var(--brand);transition:filter .15s}
+.btn:hover{filter:brightness(.95)}
+.btn small{font-weight:500;opacity:.8}
+details.flash{animation:flash 1.4s ease-out}
+@keyframes flash{0%,30%{border-color:var(--brand);box-shadow:0 0 0 4px var(--brand-soft)}}
+footer{margin-top:40px;text-align:center;font-size:12px;color:var(--muted)}
+footer a{text-decoration:underline;text-underline-offset:3px}
+
+/* ---- PC: sticky sidebar + reading column ---- */
+@media (min-width:1024px){
+  .layout{display:grid;grid-template-columns:288px minmax(0,1fr);gap:0 56px;max-width:1200px;
+    padding:0 40px 96px;align-items:start}
+  .side{display:flex;flex-direction:column;gap:22px;position:sticky;top:0;max-height:100vh;
+    overflow-y:auto;padding:40px 6px 28px 0;scrollbar-width:thin;scrollbar-color:var(--line) transparent}
+  .main{display:block;padding-top:40px;max-width:800px}
+  .hd,.tldr,.chips,.groups,footer{order:0}
+  .pc{display:block!important}
+  .view.pc{display:flex!important}
+  .hd{padding:0}
+  .hd h1{font-size:24px}
+  .side-h{font-size:11px;font-weight:700;letter-spacing:.1em;color:var(--muted);margin:0 0 8px}
+  .chips{position:static;flex-wrap:wrap;overflow:visible;margin:0;padding:0;background:none;
+    backdrop-filter:none;gap:6px}
+  .chip{font-size:12.5px;padding:5px 11px}
+
+  .view{gap:3px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:3px}
+  .view button{flex:1;border:0;background:none;font:inherit;font-size:12.5px;font-weight:600;
+    color:var(--muted);padding:6px 8px;border-radius:7px;cursor:pointer}
+  .view button[aria-pressed=true]{background:var(--brand-soft);color:var(--brand)}
+
+  .toc-g[hidden]{display:none}
+  .toc-h{display:flex;align-items:center;gap:6px;font-size:11.5px;font-weight:700;color:var(--muted);
+    margin:12px 0 2px 8px}
+  .toc-g:first-of-type .toc-h{margin-top:0}
+  .toc a{display:grid;grid-template-columns:24px 1fr;padding:5px 8px;border-radius:8px;font-size:13px;
+    line-height:1.5;color:var(--ink2);transition:background .15s,color .15s}
+  .toc a[hidden]{display:none}
+  .toc a .n{font-size:11px;font-variant-numeric:tabular-nums;color:var(--muted);padding-top:2px}
+  .toc a.pick .t::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;
+    background:var(--pick);margin:0 6px 2px 0;vertical-align:middle}
+  .toc a:hover{background:var(--card)}
+  .toc a.on{background:var(--brand-soft);color:var(--brand);font-weight:600}
+  .toc a.on .n{color:var(--brand)}
+
+  .keys{font-size:11.5px;color:var(--muted);line-height:2.1;border-top:1px solid var(--line);padding-top:14px}
+  kbd{font:inherit;font-size:11px;font-weight:600;color:var(--ink);background:var(--card);
+    border:1px solid var(--line);border-bottom-width:2px;border-radius:5px;padding:0 6px;margin-right:2px}
+  .archive{display:block;margin-top:10px;font-size:12.5px;font-weight:600;color:var(--brand)}
+
+  .tldr{padding:22px 26px 10px;border-radius:18px}
+  .tldr h2{font-size:13.5px}
+  .hl{font-size:15px;padding:10px 0}
+  .grp{margin-top:40px}
+  .grp-h{font-size:18px;margin-bottom:14px}
+  .list{gap:14px}
+  details{scroll-margin-top:28px;border-radius:16px}
+  summary{padding:22px 28px 6px;gap:8px}
+  details:not([open]) summary{padding-bottom:20px}
+  summary h3{font-size:19.5px;line-height:1.55}
+  .more{padding:4px 28px 24px}
+  .more p{font-size:15.5px;line-height:1.95;max-width:42em;margin-bottom:18px}
+  details.cur{border-color:color-mix(in srgb,var(--brand) 40%,var(--line))}
+  footer{text-align:left}
+}
+</style>
+</head>
+<body>
+<div class="layout">
+  <aside class="side">
+    <div class="hd"><div class="brand"><i></i>AI NEWS BRIEFING</div>
+      <h1>AIニュースダイジェスト</h1><div class="meta">2026.11.30（月） · 16トピック · 約5分</div></div>
+    <nav class="chips"><button class="chip" data-f="all" aria-pressed="true">すべて<b>16</b></button><button class="chip pick" data-f="pick" aria-pressed="false">注目<b>5</b></button><button class="chip" data-f="release" aria-pressed="false">🚀 リリース<b>2</b></button><button class="chip" data-f="research" aria-pressed="false">🔬 研究<b>6</b></button><button class="chip" data-f="business" aria-pressed="false">💼 ビジネス<b>3</b></button><button class="chip" data-f="policy" aria-pressed="false">📜 政策<b>3</b></button><button class="chip" data-f="other" aria-pressed="false">🌐 その他<b>2</b></button></nav>
+    <div class="view pc"><button data-v="full" aria-pressed="true">全文</button>
+      <button data-v="compact" aria-pressed="false">コンパクト</button></div>
+    <nav class="toc pc"><div class="side-h">目次</div><div class="toc-g"><div class="toc-h">🚀 リリース</div><a href="#a1" data-id="a1"><span class="n">01</span><span class="t">LlamaIndexが8.1MパラメータのCPU動作OCRモデルを公開</span></a><a href="#a2" data-id="a2"><span class="n">02</span><span class="t">アント・グループが医療AI「LingSante-3.1-flash」をオープンソース公開</span></a></div><div class="toc-g"><div class="toc-h">🔬 研究</div><a href="#a3" data-id="a3" class="pick"><span class="n">03</span><span class="t">DeepMindのAIエージェントがGemini実験の計算資源を管理</span></a><a href="#a4" data-id="a4"><span class="n">04</span><span class="t">テンセント、スパースLLM向け投機的デコーディング「DFly2」をオープンソース公開</span></a><a href="#a5" data-id="a5"><span class="n">05</span><span class="t">GoogleのMaxTextが最大1400万トークンの長文脈学習に対応</span></a><a href="#a6" data-id="a6"><span class="n">06</span><span class="t">TransformerのMLPニューロンには重ね合わせが存在しないとの主張</span></a><a href="#a7" data-id="a7"><span class="n">07</span><span class="t">コード生成LLMが専用画像モデルより図解生成に有用なケースも</span></a><a href="#a8" data-id="a8"><span class="n">08</span><span class="t">コーディングデータ市場が急拡大、スタートアップが年間約100億円規模の契約を獲得</span></a></div><div class="toc-g"><div class="toc-h">💼 ビジネス</div><a href="#a9" data-id="a9" class="pick"><span class="n">09</span><span class="t">Character.aiが破産申請、2100万ユーザーの会話データが競売に</span></a><a href="#a10" data-id="a10"><span class="n">10</span><span class="t">参天製薬、Copilot導入1年で4000のAIエージェントを創出</span></a><a href="#a11" data-id="a11"><span class="n">11</span><span class="t">ITRがSaaS市場とAIの関係を分析、2029年度までの予測を発表</span></a></div><div class="toc-g"><div class="toc-h">📜 政策</div><a href="#a12" data-id="a12" class="pick"><span class="n">12</span><span class="t">OpenAIが独立評価者を導入も、公約の基準を満たしていないとの批判</span></a><a href="#a13" data-id="a13" class="pick"><span class="n">13</span><span class="t">NvidiaチップのChinaへの不正輸出、約9.74億ドル相当が4件の連邦訴訟で追跡</span></a><a href="#a14" data-id="a14" class="pick"><span class="n">14</span><span class="t">AIがオンラインセキュリティを無効化する懸念、数学者らが警告</span></a></div><div class="toc-g"><div class="toc-h">🌐 その他</div><a href="#a15" data-id="a15"><span class="n">15</span><span class="t">AI研究者がAGI到来時期を討論、2029年以前の「知能爆発」の可能性</span></a><a href="#a16" data-id="a16"><span class="n">16</span><span class="t">AIコーディングエージェント普及後のエンジニアの生き残り方</span></a></div></nav>
+    <div class="keys pc"><kbd>j</kbd><kbd>k</kbd> 次・前の記事　<kbd>o</kbd> 元記事を開く<br>
+      <kbd>f</kbd> 注目のみ　<kbd>v</kbd> 全文／コンパクト
+      <a class="archive" href="../">過去のダイジェスト →</a></div>
+  </aside>
+  <main class="main">
+    <section class="tldr"><h2>⚡ 30秒でわかる今日のポイント</h2><ul><li><a class="hl" href="#a9"><span><strong>Character.aiが破産申請</strong>、2100万ユーザーの会話データが競売にかけられプライバシー問題が深刻化</span></a></li><li><a class="hl" href="#a13"><span><strong>NvidiaチップのChinaへの不正輸出</strong>が4件の連邦訴訟で追跡、総額約9.74億ドル相当</span></a></li><li><a class="hl" href="#a12"><span><strong>OpenAIの独立評価者制度</strong>が公約の基準を満たしていないとの批判が浮上</span></a></li><li><a class="hl" href="#a3"><span><strong>DeepMindのAIエージェント</strong>がGemini実験の計算資源管理に進出</span></a></li><li><a class="hl" href="#a14"><span>数学者らが<strong>AIによる暗号技術の無効化</strong>リスクを警告、技術コミュニティで大きな反響</span></a></li></ul></section>
+    <div class="groups"><section class="grp"><h2 class="grp-h">🚀 モデル・製品リリース<span>2件</span></h2><div class="list"><details id="a1" data-cat="release" data-pick="0" style="--accent:#7c8cff"><summary><div class="row-meta"><span class="num">01</span><span class="dot"></span>リリース<span class="dom">marktechpost.com</span></div><h3>LlamaIndexが8.1MパラメータのCPU動作OCRモデルを公開</h3><p class="preview">LlamaIndexは超軽量OCRモデル「OCRia-nano-1」をリリースした。OCRスタック3.9M＋LayoutNet 4.27Mの計8.1Mパラメータで構成され、GPU不要でCPU上で動作する。テキスト読み取り・表の再構築・ページレイアウト復元に対応し、オープンソースのローカルパーサー「LiteParse」と統合して利用可能。大量ドキュメントの低コスト初期処理に適している。</p></summary><div class="more"><p>LlamaIndexは超軽量OCRモデル「OCRia-nano-1」をリリースした。OCRスタック3.9M＋LayoutNet 4.27Mの計8.1Mパラメータで構成され、GPU不要でCPU上で動作する。テキスト読み取り・表の再構築・ページレイアウト復元に対応し、オープンソースのローカルパーサー「LiteParse」と統合して利用可能。大量ドキュメントの低コスト初期処理に適している。</p><div class="btns"><a class="btn" href="https://www.marktechpost.com/2026/11/28/lamaindex-ocria-nano-1-cpu-document-parser/" target="_blank" rel="noopener">元記事 ↗ <small>MarkTechPost AI</small></a></div></div></details><details id="a2" data-cat="release" data-pick="0" style="--accent:#7c8cff"><summary><div class="row-meta"><span class="num">02</span><span class="dot"></span>リリース<span class="dom">marktechpost.com</span></div><h3>アント・グループが医療AI「LingSante-3.1-flash」をオープンソース公開</h3><p class="preview">アント・グループは医療・健康AIモデルファミリー「LingSante」をMITライセンスでオープンソース化した。フラッグシップモデルのLingSante-3.1-flashは総パラメータ560B、アクティベーション25B/tokenのMoEアーキテクチャを採用し、100万トークンのコンテキストウィンドウを搭載。新医療評価基準InclusionMedにてオープンモデル中最高スコアを記録しており、臨床推論・医療検索・エージェント用途に特化してセルフホスト可能。</p></summary><div class="more"><p>アント・グループは医療・健康AIモデルファミリー「LingSante」をMITライセンスでオープンソース化した。フラッグシップモデルのLingSante-3.1-flashは総パラメータ560B、アクティベーション25B/tokenのMoEアーキテクチャを採用し、100万トークンのコンテキストウィンドウを搭載。新医療評価基準InclusionMedにてオープンモデル中最高スコアを記録しており、臨床推論・医療検索・エージェント用途に特化してセルフホスト可能。</p><div class="btns"><a class="btn" href="https://www.marktechpost.com/2026/11/28/ant-group-lingsante-3-1-flash-open-source-medical-ai/" target="_blank" rel="noopener">元記事 ↗ <small>MarkTechPost AI</small></a></div></div></details></div></section><section class="grp"><h2 class="grp-h">🔬 研究・論文<span>6件</span></h2><div class="list"><details id="a3" data-cat="research" data-pick="1" style="--accent:#22d3ee"><summary><div class="row-meta"><span class="num">03</span><span class="dot"></span>研究<span class="badge">注目</span><span class="dom">the-decoder.com</span></div><h3>DeepMindのAIエージェントがGemini実験の計算資源を管理</h3><p class="preview">DeepMindは、AIエージェントがGeminiの実験に使用する計算資源（コンピュート）の一部を制御するシステムを導入した。AIによる研究インフラ管理の自動化が実用段階に入りつつあるが、AIが自律的に自己改善を繰り返す「再帰的自己改善（Recursive Self-Improvement）」の実現は依然として遠い段階にあるとされている。</p></summary><div class="more"><p>DeepMindは、AIエージェントがGeminiの実験に使用する計算資源（コンピュート）の一部を制御するシステムを導入した。AIによる研究インフラ管理の自動化が実用段階に入りつつあるが、AIが自律的に自己改善を繰り返す「再帰的自己改善（Recursive Self-Improvement）」の実現は依然として遠い段階にあるとされている。</p><div class="btns"><a class="btn" href="https://the-decoder.com/ai-agents-now-control-part-of-deepminds-compute-for-gemini-experiments-but-recursive-self-improvement-remains-distant/" target="_blank" rel="noopener">元記事 ↗ <small>Hacker News</small></a></div></div></details><details id="a4" data-cat="research" data-pick="0" style="--accent:#22d3ee"><summary><div class="row-meta"><span class="num">04</span><span class="dot"></span>研究<span class="dom">marktechpost.com</span></div><h3>テンセント、スパースLLM向け投機的デコーディング「DFly2」をオープンソース公開</h3><p class="preview">テンセントはスパースLLM向けの投機的デコーディング技術「DFly2」を公開した。独自のKVキャッシュを持たずターゲットモデルのスパースKVキャッシュを再利用する設計で、長文コンテキストやエージェント処理時のメモリ競合を解消する。0.85Bパラメータ・5層のドラフターをHy4 flashに同梱し、NVIDIA H20/H200 GPU上のvLLMで動作検証済み。</p></summary><div class="more"><p>テンセントはスパースLLM向けの投機的デコーディング技術「DFly2」を公開した。独自のKVキャッシュを持たずターゲットモデルのスパースKVキャッシュを再利用する設計で、長文コンテキストやエージェント処理時のメモリ競合を解消する。0.85Bパラメータ・5層のドラフターをHy4 flashに同梱し、NVIDIA H20/H200 GPU上のvLLMで動作検証済み。</p><div class="btns"><a class="btn" href="https://www.marktechpost.com/2026/11/26/tencent-dfly2-speculative-decoding-sparse-models/" target="_blank" rel="noopener">元記事 ↗ <small>MarkTechPost AI</small></a></div></div></details><details id="a5" data-cat="research" data-pick="0" style="--accent:#22d3ee"><summary><div class="row-meta"><span class="num">05</span><span class="dot"></span>研究<span class="dom">infoq.com</span></div><h3>GoogleのMaxTextが最大1400万トークンの長文脈学習に対応</h3><p class="preview">GoogleはオープンソースのJAX訓練フレームワーク「MaxText」に4種類のコンテキスト並列化戦略を統合した。これによりCloud TPU上でコンテキスト長最大1400万トークンのLLM訓練が可能となり、計算・メモリ・通信の3つのボトルネックを解消する。</p></summary><div class="more"><p>GoogleはオープンソースのJAX訓練フレームワーク「MaxText」に4種類のコンテキスト並列化戦略を統合した。これによりCloud TPU上でコンテキスト長最大1400万トークンのLLM訓練が可能となり、計算・メモリ・通信の3つのボトルネックを解消する。</p><div class="btns"><a class="btn" href="https://www.infoq.com/news/2026/11/google-long-context-training/?utm_campaign=infoq_content&amp;utm_source=infoq&amp;utm_medium=feed&amp;utm_term=AI%2C+ML+%26+Data+Engineering" target="_blank" rel="noopener">元記事 ↗ <small>InfoQ AI/ML/Data Eng</small></a></div></div></details><details id="a6" data-cat="research" data-pick="0" style="--accent:#22d3ee"><summary><div class="row-meta"><span class="num">06</span><span class="dot"></span>研究<span class="dom">alignmentforum.org</span></div><h3>TransformerのMLPニューロンには重ね合わせが存在しないとの主張</h3><p class="preview">AIアライメントフォーラムに投稿された研究によれば、十分に訓練されたTransformerモデルにおいて、残差ストリームには重ね合わせ（superposition）型圧縮が存在するが、MLPニューロンには発生しないと主張している。ただし対象はパラメータ数が不足気味（under-parametrized）なモデルに限定されており、十分大きなモデルへの適用可否は今後の課題とされる。</p></summary><div class="more"><p>AIアライメントフォーラムに投稿された研究によれば、十分に訓練されたTransformerモデルにおいて、残差ストリームには重ね合わせ（superposition）型圧縮が存在するが、MLPニューロンには発生しないと主張している。ただし対象はパラメータ数が不足気味（under-parametrized）なモデルに限定されており、十分大きなモデルへの適用可否は今後の課題とされる。</p><div class="btns"><a class="btn" href="https://www.alignmentforum.org/posts/o9dPGxEbpQrnasgDB/i-don-t-expect-superposition-in-transformer-mlp-neurons" target="_blank" rel="noopener">元記事 ↗ <small>AI Alignment Forum</small></a></div></div></details><details id="a7" data-cat="research" data-pick="0" style="--accent:#22d3ee"><summary><div class="row-meta"><span class="num">07</span><span class="dot"></span>研究<span class="dom">simonwillison.net</span></div><h3>コード生成LLMが専用画像モデルより図解生成に有用なケースも</h3><p class="preview">Simon Willisonが解説するトレンドとして、2026年後半のフロンティアLLMはコードで2D/3D画像を生成できるほど視覚的推論能力が向上している。コードベースの画像生成はテキスト→画像モデルと異なり反復編集が容易で一貫性が保たれる点が利点とされ、実用・審美両面で優れた結果が得られるケースが報告されている。</p></summary><div class="more"><p>Simon Willisonが解説するトレンドとして、2026年後半のフロンティアLLMはコードで2D/3D画像を生成できるほど視覚的推論能力が向上している。コードベースの画像生成はテキスト→画像モデルと異なり反復編集が容易で一貫性が保たれる点が利点とされ、実用・審美両面で優れた結果が得られるケースが報告されている。</p><div class="btns"><a class="btn" href="https://simonwillison.net/2026/Nov/28/code-driven-ai-illustrations/" target="_blank" rel="noopener">元記事 ↗ <small>Simon Willison&#x27;s Weblog</small></a></div></div></details><details id="a8" data-cat="research" data-pick="0" style="--accent:#22d3ee"><summary><div class="row-meta"><span class="num">08</span><span class="dot"></span>研究<span class="dom">latent.space +1</span></div><h3>コーディングデータ市場が急拡大、スタートアップが年間約100億円規模の契約を獲得</h3><p class="preview">AIモデルの学習用コーディングデータ市場が急成長しており、設立約1年の複数スタートアップがフロンティアラボと年間約1億ドル（約100億円）規模の契約を締結している。G2i CEOのGabe Greenberg氏が市場の内情を解説し、良質なトレーニングタスクは現在のモデル能力をわずかに上回るレベルに設定する必要があると指摘した。</p></summary><div class="more"><p>AIモデルの学習用コーディングデータ市場が急成長しており、設立約1年の複数スタートアップがフロンティアラボと年間約1億ドル（約100億円）規模の契約を締結している。G2i CEOのGabe Greenberg氏が市場の内情を解説し、良質なトレーニングタスクは現在のモデル能力をわずかに上回るレベルに設定する必要があると指摘した。</p><div class="btns"><a class="btn" href="https://latent.space/p/ainews-inside-the-exploding-coding-data-market/" target="_blank" rel="noopener">元記事 ↗ <small>Latent Space</small></a><a class="btn" href="https://latent.space/p/inside_the_ai_training_data_market_gabe_greenberg_g2i/" target="_blank" rel="noopener">元記事 ↗ <small>Latent Space</small></a></div></div></details></div></section><section class="grp"><h2 class="grp-h">💼 業界・ビジネス<span>3件</span></h2><div class="list"><details id="a9" data-cat="business" data-pick="1" style="--accent:#f5a524"><summary><div class="row-meta"><span class="num">09</span><span class="dot"></span>ビジネス<span class="badge">注目</span><span class="dom">chosun.com</span></div><h3>Character.aiが破産申請、2100万ユーザーの会話データが競売に</h3><p class="preview">AIキャラクター対話サービスのCharacter.aiが破産手続きに入り、2100万ユーザーのプライベートな会話データが競売にかけられることが明らかになった。ユーザーの個人的なやり取りが企業資産として扱われる事態となり、AIチャットサービスにおけるユーザーデータの保護のあり方について深刻な問題を提起している。</p></summary><div class="more"><p>AIキャラクター対話サービスのCharacter.aiが破産手続きに入り、2100万ユーザーのプライベートな会話データが競売にかけられることが明らかになった。ユーザーの個人的なやり取りが企業資産として扱われる事態となり、AIチャットサービスにおけるユーザーデータの保護のあり方について深刻な問題を提起している。</p><div class="btns"><a class="btn" href="https://www.chosun.com/english/industry-en/2026/11/27/C4UJBF7FORHGNAJTE4G27BS7JQ/" target="_blank" rel="noopener">元記事 ↗ <small>Hacker News</small></a></div></div></details><details id="a10" data-cat="business" data-pick="0" style="--accent:#f5a524"><summary><div class="row-meta"><span class="num">10</span><span class="dot"></span>ビジネス<span class="dom">monoist.itmedia.co.jp</span></div><h3>参天製薬、Copilot導入1年で4000のAIエージェントを創出</h3><p class="preview">眼科医薬品メーカーの参天製薬は、Microsoft Copilotを導入して約1年間で約4000個のAIエージェントを生み出し、プラスのROIを達成した。MR（医薬情報担当者）の面談練習用に医師役AIを運用するなど、現場主導のAI活用を推進して業務時間の削減に成功している。</p></summary><div class="more"><p>眼科医薬品メーカーの参天製薬は、Microsoft Copilotを導入して約1年間で約4000個のAIエージェントを生み出し、プラスのROIを達成した。MR（医薬情報担当者）の面談練習用に医師役AIを運用するなど、現場主導のAI活用を推進して業務時間の削減に成功している。</p><div class="btns"><a class="btn" href="https://monoist.itmedia.co.jp/mn/articles/2611/30/news033.html" target="_blank" rel="noopener">元記事 ↗ <small>ITmedia AI+</small></a></div></div></details><details id="a11" data-cat="business" data-pick="0" style="--accent:#f5a524"><summary><div class="row-meta"><span class="num">11</span><span class="dot"></span>ビジネス<span class="dom">itmedia.co.jp</span></div><h3>ITRがSaaS市場とAIの関係を分析、2029年度までの予測を発表</h3><p class="preview">AIエージェントの台頭による「SaaS終焉論」が議論される中、ITRが国内ソフトウェア／クラウドサービス147市場を調査し2029年度までの市場見通しを発表した。同社アナリストがデータをもとにSaaSとAIの関係性を検証している。</p></summary><div class="more"><p>AIエージェントの台頭による「SaaS終焉論」が議論される中、ITRが国内ソフトウェア／クラウドサービス147市場を調査し2029年度までの市場見通しを発表した。同社アナリストがデータをもとにSaaSとAIの関係性を検証している。</p><div class="btns"><a class="btn" href="https://www.itmedia.co.jp/enterprise/articles/2611/29/news005.html" target="_blank" rel="noopener">元記事 ↗ <small>ITmedia AI+</small></a></div></div></details></div></section><section class="grp"><h2 class="grp-h">📜 政策・倫理<span>3件</span></h2><div class="list"><details id="a12" data-cat="policy" data-pick="1" style="--accent:#f87171"><summary><div class="row-meta"><span class="num">12</span><span class="dot"></span>政策<span class="badge">注目</span><span class="dom">thezvi.substack.com</span></div><h3>OpenAIが独立評価者を導入も、公約の基準を満たしていないとの批判</h3><p class="preview">AnthropicのAI安全性確保向け独立評価者制度に触発され、OpenAIのSam Altmanも同様の取り組みを約束。11月16日に4つの独立評価機関と協定を締結し第一フェーズを開始したが、批評家からはAltmanが公約した「従業員レベルのアクセス権を持つ組み込み評価者」の基準を満たしていないと指摘されている。</p></summary><div class="more"><p>AnthropicのAI安全性確保向け独立評価者制度に触発され、OpenAIのSam Altmanも同様の取り組みを約束。11月16日に4つの独立評価機関と協定を締結し第一フェーズを開始したが、批評家からはAltmanが公約した「従業員レベルのアクセス権を持つ組み込み評価者」の基準を満たしていないと指摘されている。</p><div class="btns"><a class="btn" href="https://thezvi.substack.com/p/openai-somewhat-embeds-good-evaluators" target="_blank" rel="noopener">元記事 ↗ <small>Don&#x27;t Worry About the Vase (Zvi)</small></a></div></div></details><details id="a13" data-cat="policy" data-pick="1" style="--accent:#f87171"><summary><div class="row-meta"><span class="num">13</span><span class="dot"></span>政策<span class="badge">注目</span><span class="dom">ailately.com</span></div><h3>NvidiaチップのChinaへの不正輸出、約9.74億ドル相当が4件の連邦訴訟で追跡</h3><p class="preview">米国で4件の連邦訴訟が提起され、NvidiaのGPUやサーバーが輸出規制をかいくぐる密輸ルートを通じ中国へ流出したことが追跡された。対中半導体輸出規制の強化が進む中でも違法な迂回ルートが機能し続けていることが浮き彫りとなり、執行強化に向けた法的手続きが進められている。</p></summary><div class="more"><p>米国で4件の連邦訴訟が提起され、NvidiaのGPUやサーバーが輸出規制をかいくぐる密輸ルートを通じ中国へ流出したことが追跡された。対中半導体輸出規制の強化が進む中でも違法な迂回ルートが機能し続けていることが浮き彫りとなり、執行強化に向けた法的手続きが進められている。</p><div class="btns"><a class="btn" href="https://ailately.com/articles/chip-smuggling-route-to-china" target="_blank" rel="noopener">元記事 ↗ <small>Hacker News</small></a></div></div></details><details id="a14" data-cat="policy" data-pick="1" style="--accent:#f87171"><summary><div class="row-meta"><span class="num">14</span><span class="dot"></span>政策<span class="badge">注目</span><span class="dom">thetimes.com</span></div><h3>AIがオンラインセキュリティを無効化する懸念、数学者らが警告</h3><p class="preview">数学者らが、AIの進歩によりオンラインセキュリティの根幹をなす暗号技術が解読される恐れがあると警告している。現在のインターネットセキュリティが依拠する数学的困難問題がAIの能力向上により突破される可能性が指摘されており、Hacker Newsでも121ポイント・166コメントと大きな注目を集めている。</p></summary><div class="more"><p>数学者らが、AIの進歩によりオンラインセキュリティの根幹をなす暗号技術が解読される恐れがあると警告している。現在のインターネットセキュリティが依拠する数学的困難問題がAIの能力向上により突破される可能性が指摘されており、Hacker Newsでも121ポイント・166コメントと大きな注目を集めている。</p><div class="btns"><a class="btn" href="https://www.thetimes.com/uk/technology-uk/article/ai-making-online-security-useless-smr73d3n8" target="_blank" rel="noopener">元記事 ↗ <small>Hacker News</small></a></div></div></details></div></section><section class="grp"><h2 class="grp-h">🌐 その他<span>2件</span></h2><div class="list"><details id="a15" data-cat="other" data-pick="0" style="--accent:#c084fc"><summary><div class="row-meta"><span class="num">15</span><span class="dot"></span>その他<span class="dom">dwarkesh.com</span></div><h3>AI研究者がAGI到来時期を討論、2029年以前の「知能爆発」の可能性</h3><p class="preview">DwarkeshポッドキャストでEge ErdilとDaniel Kokotajloが2029年以前に人間の専門家を超えるAIが登場する「知能爆発」の可能性を議論。Egeは約20%、Danielは50%超と見積もりに差があるものの、AIがもたらす文明規模の変革に今すぐ対応が必要という点では一致した。</p></summary><div class="more"><p>DwarkeshポッドキャストでEge ErdilとDaniel Kokotajloが2029年以前に人間の専門家を超えるAIが登場する「知能爆発」の可能性を議論。Egeは約20%、Danielは50%超と見積もりに差があるものの、AIがもたらす文明規模の変革に今すぐ対応が必要という点では一致した。</p><div class="btns"><a class="btn" href="https://www.dwarkesh.com/p/daniel-kokotajlo-ege-erdil" target="_blank" rel="noopener">元記事 ↗ <small>Dwarkesh Podcast</small></a></div></div></details><details id="a16" data-cat="other" data-pick="0" style="--accent:#c084fc"><summary><div class="row-meta"><span class="num">16</span><span class="dot"></span>その他<span class="dom">simonwillison.net +1</span></div><h3>AIコーディングエージェント普及後のエンジニアの生き残り方</h3><p class="preview">Simon WillisonがLenny Rachitskyのポッドキャストに出演し、コーディングエージェント普及後のソフトウェアエンジニアの役割変化を議論した。「何を作るべきか」「トレードオフをどう判断するか」といった上位概念のスキルが経験豊富なエンジニアに引き続き求められると強調。米国のソフトウェア開発求人数がClaude Code公開比で15%増加しているデータも紹介された。</p></summary><div class="more"><p>Simon WillisonがLenny Rachitskyのポッドキャストに出演し、コーディングエージェント普及後のソフトウェアエンジニアの役割変化を議論した。「何を作るべきか」「トレードオフをどう判断するか」といった上位概念のスキルが経験豊富なエンジニアに引き続き求められると強調。米国のソフトウェア開発求人数がClaude Code公開比で15%増加しているデータも紹介された。</p><div class="btns"><a class="btn" href="https://simonwillison.net/2026/Nov/29/lennys-podcast/" target="_blank" rel="noopener">元記事 ↗ <small>Simon Willison&#x27;s Weblog</small></a><a class="btn" href="https://kn.itmedia.co.jp/kn/article/2611/30/2000003515/" target="_blank" rel="noopener">元記事 ↗ <small>ITmedia AI+</small></a></div></div></details></div></section></div>
+    <footer>自動生成AIニュースダイジェスト · 2026-11-30 · <a href="../">過去のダイジェスト</a></footer>
+  </main>
+</div>
+<script>
+const $=s=>[...document.querySelectorAll(s)];
+const chips=$('.chip'),rows=$('details'),groups=$('.grp'),toc=$('.toc a'),tocG=$('.toc-g'),
+      views=$('.view button'),side=document.querySelector('.side'),
+      desk=matchMedia('(min-width:1024px)');
+let cur=null;
+
+function setView(v){rows.forEach(r=>r.open=v==='full');views.forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===v));}
+if(desk.matches)setView('full');
+desk.addEventListener('change',e=>setView(e.matches?'full':'compact'));
+
+function filter(f){
+  chips.forEach(x=>x.setAttribute('aria-pressed',x.dataset.f===f));
+  rows.forEach(r=>r.hidden=!(f==='all'||(f==='pick'?r.dataset.pick==='1':r.dataset.cat===f)));
+  groups.forEach(g=>{const n=g.querySelectorAll('details:not([hidden])').length;
+    g.hidden=!n;g.querySelector('.grp-h span').textContent=n+'件';});
+  toc.forEach(a=>a.hidden=document.getElementById(a.dataset.id).hidden);
+  tocG.forEach(g=>g.hidden=!g.querySelector('a:not([hidden])'));
+  spy();
+}
+chips.forEach(c=>c.addEventListener('click',()=>filter(c.dataset.f)));
+views.forEach(b=>b.addEventListener('click',()=>setView(b.dataset.v)));
+
+// While a jump (j/k, 目次, ポイント) settles, the scroll spy must not overwrite
+// the target with whatever article happens to be under the reading line.
+let lock=false,lockT=0,pre=true;
+function unlockSoon(ms){clearTimeout(lockT);lockT=setTimeout(()=>{lock=false;},ms);}
+addEventListener('scrollend',()=>{if(lock)unlockSoon(60);});
+function go(el){
+  if(!el)return;
+  if(el.hidden)filter('all');
+  el.open=true;
+  lock=true;pre=false;unlockSoon(1000);
+  el.scrollIntoView({block:'start',behavior:'instant'});
+  el.classList.remove('flash');void el.offsetWidth;el.classList.add('flash');
+  mark(el);
+}
+document.addEventListener('click',e=>{
+  const a=e.target.closest('a[href^="#a"]');if(!a)return;
+  e.preventDefault();go(document.querySelector(a.getAttribute('href')));
+});
+
+function keepVisible(a){
+  if(!desk.matches||!a)return;
+  const s=side.getBoundingClientRect(),r=a.getBoundingClientRect();
+  if(r.top<s.top+80)side.scrollTop-=s.top+80-r.top;
+  else if(r.bottom>s.bottom-24)side.scrollTop+=r.bottom-(s.bottom-24);
+}
+function mark(el){
+  if(!el||el===cur)return;cur=el;
+  rows.forEach(r=>r.classList.toggle('cur',r===el));
+  let on=null;toc.forEach(a=>{const m=a.dataset.id===el.id;a.classList.toggle('on',m);if(m)on=a;});
+  keepVisible(on);
+}
+function spy(){
+  if(lock)return;
+  const vis=rows.filter(r=>!r.hidden);if(!vis.length)return;
+  // Near the page bottom the last articles can't reach the top; keep the
+  // current one if it is still on screen.
+  const atBottom=scrollY+innerHeight>=document.documentElement.scrollHeight-4;
+  if(atBottom&&cur&&!cur.hidden&&cur.getBoundingClientRect().top<innerHeight)return;
+  // The article being read = the last one whose top has passed the reading line.
+  let c=null;for(const r of vis){if(r.getBoundingClientRect().top<=120)c=r;else break;}
+  pre=!c;mark(c||vis[0]);
+}
+let ticking=false;
+addEventListener('scroll',()=>{if(!ticking){ticking=true;requestAnimationFrame(()=>{spy();ticking=false;});}},{passive:true});
+spy();
+
+addEventListener('keydown',e=>{
+  if(e.metaKey||e.ctrlKey||e.altKey||/^(input|textarea|select)$/i.test(e.target.tagName))return;
+  const vis=rows.filter(r=>!r.hidden),i=pre?-1:vis.indexOf(cur);
+  if(e.key==='j')go(vis[Math.min(i+1,vis.length-1)]);
+  else if(e.key==='k')go(vis[Math.max(i-1,0)]);
+  else if(e.key==='o'&&cur){const b=cur.querySelector('.btn');if(b)window.open(b.href,'_blank','noopener');}
+  else if(e.key==='v')setView(views[0].getAttribute('aria-pressed')==='true'?'compact':'full');
+  else if(e.key==='f'){const p=chips.find(c=>c.dataset.f==='pick');if(!p)return;
+    filter(p.getAttribute('aria-pressed')==='true'?'all':'pick');}
+  else return;
+  e.preventDefault();
+});
+</script>
+</body>
+</html>
