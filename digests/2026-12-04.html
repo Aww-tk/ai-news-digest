@@ -1,0 +1,247 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AIニュースダイジェスト 2026-12-04</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+JP:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f3f5f9;--card:#fff;--ink:#0f172a;--ink2:#334155;--muted:#64748b;--line:#e3e8ef;
+  --brand:#4f46e5;--brand-soft:#eef0ff;--pick:#e11d48;--pick-soft:#ffe9ee;
+  --font:"Inter","Noto Sans JP",system-ui,-apple-system,"Hiragino Kaku Gothic ProN",Meiryo,sans-serif}
+@media (prefers-color-scheme:dark){:root{--bg:#0a0f1c;--card:#111827;--ink:#e7ebf3;--ink2:#c3cad8;
+  --muted:#8c98ad;--line:#1f2937;--brand:#8b93ff;--brand-soft:#1b1f3d;--pick:#fb7185;--pick-soft:#3a1420}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);line-height:1.75;
+  -webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+
+/* ---- phone-first: sidebar and main dissolve into one column ---- */
+.layout{display:flex;flex-direction:column;max-width:720px;margin:0 auto;padding:0 16px 80px}
+.side,.main{display:contents}
+.hd{order:0;padding:28px 2px 14px}
+.tldr{order:1}
+.chips{order:2}
+.groups{order:3}
+footer{order:4}
+.pc{display:none!important}
+
+.brand{display:flex;align-items:center;gap:8px;font-size:12px;font-weight:700;letter-spacing:.12em;color:var(--brand)}
+.brand i{width:8px;height:8px;border-radius:50%;background:var(--brand)}
+.hd h1{font-size:26px;line-height:1.35;margin:8px 0 4px;font-weight:800}
+.meta{font-size:13px;color:var(--muted)}
+
+.tldr{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 18px 8px;
+  box-shadow:0 1px 2px rgba(15,23,42,.04)}
+.tldr h2{font-size:13px;margin:0 0 6px;color:var(--brand);letter-spacing:.06em}
+.tldr ul{list-style:none;margin:0;padding:0}
+.tldr li{border-top:1px solid var(--line)}
+.tldr li:first-child{border-top:0}
+.hl{display:grid;grid-template-columns:22px 1fr;gap:6px;padding:9px 0;font-size:14.5px;line-height:1.65}
+.hl::before{content:"";width:16px;height:16px;margin-top:4px;border-radius:50%;
+  background:var(--brand-soft) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4.5 8.2l2.2 2.2 4.8-4.8' fill='none' stroke='%236366f1' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/16px no-repeat}
+a.hl:hover strong{color:var(--brand)}
+
+.chips{position:sticky;top:0;z-index:5;display:flex;gap:8px;overflow-x:auto;margin:10px -16px 0;
+  padding:14px 16px;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);
+  scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit;
+  font-size:13px;font-weight:600;padding:6px 12px;border-radius:999px;cursor:pointer}
+.chip b{font-weight:600;color:var(--muted);margin-left:4px}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--card);border-color:var(--ink)}
+.chip[aria-pressed=true] b{color:inherit;opacity:.7}
+.chip.pick[aria-pressed=true]{background:var(--pick);border-color:var(--pick);color:#fff}
+
+.grp{margin-top:18px}
+.grp[hidden]{display:none}
+.grp-h{display:flex;align-items:baseline;gap:8px;margin:0 2px 10px;font-size:15px;font-weight:800}
+.grp-h span{font-size:12px;font-weight:600;color:var(--muted)}
+.list{display:grid;gap:10px}
+details{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;
+  scroll-margin-top:72px;transition:border-color .2s,box-shadow .2s}
+details[hidden]{display:none}
+summary{list-style:none;cursor:pointer;padding:14px 16px;display:grid;gap:6px}
+summary::-webkit-details-marker{display:none}
+.row-meta{display:flex;align-items:center;gap:8px;font-size:11.5px;font-weight:700;color:var(--muted)}
+.num{font-variant-numeric:tabular-nums;color:var(--muted);font-weight:600}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--accent)}
+.badge{color:var(--pick);background:var(--pick-soft);padding:1px 7px;border-radius:6px;font-size:11px}
+.row-meta .dom{margin-left:auto;font-weight:500}
+summary h3{margin:0;font-size:16px;line-height:1.5;font-weight:700}
+.preview{margin:0;font-size:13.5px;color:var(--muted);display:-webkit-box;-webkit-line-clamp:2;
+  -webkit-box-orient:vertical;overflow:hidden}
+details[open] .preview{display:none}
+.more{padding:0 16px 16px}
+.more p{margin:0 0 14px;font-size:14.5px;color:var(--ink2)}
+.btns{display:flex;flex-wrap:wrap;gap:8px}
+.btn{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:600;padding:8px 12px;
+  border-radius:10px;background:var(--brand-soft);color:var(--brand);transition:filter .15s}
+.btn:hover{filter:brightness(.95)}
+.btn small{font-weight:500;opacity:.8}
+details.flash{animation:flash 1.4s ease-out}
+@keyframes flash{0%,30%{border-color:var(--brand);box-shadow:0 0 0 4px var(--brand-soft)}}
+footer{margin-top:40px;text-align:center;font-size:12px;color:var(--muted)}
+footer a{text-decoration:underline;text-underline-offset:3px}
+
+/* ---- PC: sticky sidebar + reading column ---- */
+@media (min-width:1024px){
+  .layout{display:grid;grid-template-columns:288px minmax(0,1fr);gap:0 56px;max-width:1200px;
+    padding:0 40px 96px;align-items:start}
+  .side{display:flex;flex-direction:column;gap:22px;position:sticky;top:0;max-height:100vh;
+    overflow-y:auto;padding:40px 6px 28px 0;scrollbar-width:thin;scrollbar-color:var(--line) transparent}
+  .main{display:block;padding-top:40px;max-width:800px}
+  .hd,.tldr,.chips,.groups,footer{order:0}
+  .pc{display:block!important}
+  .view.pc{display:flex!important}
+  .hd{padding:0}
+  .hd h1{font-size:24px}
+  .side-h{font-size:11px;font-weight:700;letter-spacing:.1em;color:var(--muted);margin:0 0 8px}
+  .chips{position:static;flex-wrap:wrap;overflow:visible;margin:0;padding:0;background:none;
+    backdrop-filter:none;gap:6px}
+  .chip{font-size:12.5px;padding:5px 11px}
+
+  .view{gap:3px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:3px}
+  .view button{flex:1;border:0;background:none;font:inherit;font-size:12.5px;font-weight:600;
+    color:var(--muted);padding:6px 8px;border-radius:7px;cursor:pointer}
+  .view button[aria-pressed=true]{background:var(--brand-soft);color:var(--brand)}
+
+  .toc-g[hidden]{display:none}
+  .toc-h{display:flex;align-items:center;gap:6px;font-size:11.5px;font-weight:700;color:var(--muted);
+    margin:12px 0 2px 8px}
+  .toc-g:first-of-type .toc-h{margin-top:0}
+  .toc a{display:grid;grid-template-columns:24px 1fr;padding:5px 8px;border-radius:8px;font-size:13px;
+    line-height:1.5;color:var(--ink2);transition:background .15s,color .15s}
+  .toc a[hidden]{display:none}
+  .toc a .n{font-size:11px;font-variant-numeric:tabular-nums;color:var(--muted);padding-top:2px}
+  .toc a.pick .t::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;
+    background:var(--pick);margin:0 6px 2px 0;vertical-align:middle}
+  .toc a:hover{background:var(--card)}
+  .toc a.on{background:var(--brand-soft);color:var(--brand);font-weight:600}
+  .toc a.on .n{color:var(--brand)}
+
+  .keys{font-size:11.5px;color:var(--muted);line-height:2.1;border-top:1px solid var(--line);padding-top:14px}
+  kbd{font:inherit;font-size:11px;font-weight:600;color:var(--ink);background:var(--card);
+    border:1px solid var(--line);border-bottom-width:2px;border-radius:5px;padding:0 6px;margin-right:2px}
+  .archive{display:block;margin-top:10px;font-size:12.5px;font-weight:600;color:var(--brand)}
+
+  .tldr{padding:22px 26px 10px;border-radius:18px}
+  .tldr h2{font-size:13.5px}
+  .hl{font-size:15px;padding:10px 0}
+  .grp{margin-top:40px}
+  .grp-h{font-size:18px;margin-bottom:14px}
+  .list{gap:14px}
+  details{scroll-margin-top:28px;border-radius:16px}
+  summary{padding:22px 28px 6px;gap:8px}
+  details:not([open]) summary{padding-bottom:20px}
+  summary h3{font-size:19.5px;line-height:1.55}
+  .more{padding:4px 28px 24px}
+  .more p{font-size:15.5px;line-height:1.95;max-width:42em;margin-bottom:18px}
+  details.cur{border-color:color-mix(in srgb,var(--brand) 40%,var(--line))}
+  footer{text-align:left}
+}
+</style>
+</head>
+<body>
+<div class="layout">
+  <aside class="side">
+    <div class="hd"><div class="brand"><i></i>AI NEWS BRIEFING</div>
+      <h1>AIニュースダイジェスト</h1><div class="meta">2026.12.04（金） · 15トピック · 約4分</div></div>
+    <nav class="chips"><button class="chip" data-f="all" aria-pressed="true">すべて<b>15</b></button><button class="chip pick" data-f="pick" aria-pressed="false">注目<b>5</b></button><button class="chip" data-f="release" aria-pressed="false">🚀 リリース<b>4</b></button><button class="chip" data-f="research" aria-pressed="false">🔬 研究<b>5</b></button><button class="chip" data-f="business" aria-pressed="false">💼 ビジネス<b>4</b></button><button class="chip" data-f="policy" aria-pressed="false">📜 政策<b>2</b></button></nav>
+    <div class="view pc"><button data-v="full" aria-pressed="true">全文</button>
+      <button data-v="compact" aria-pressed="false">コンパクト</button></div>
+    <nav class="toc pc"><div class="side-h">目次</div><div class="toc-g"><div class="toc-h">🚀 リリース</div><a href="#a1" data-id="a1"><span class="n">01</span><span class="t">NVIDIA、マルチモーダル多言語検索モデル「Nemotron 3.5」公開</span></a><a href="#a2" data-id="a2"><span class="n">02</span><span class="t">Molmo 3が3D理解対応のオープンVLMとして登場</span></a><a href="#a3" data-id="a3" class="pick"><span class="n">03</span><span class="t">MiniMax-M4：オープンウェイトのマルチモーダルMoEモデル公開</span></a><a href="#a4" data-id="a4" class="pick"><span class="n">04</span><span class="t">Gemini 4 Liveおよび主要AI動向まとめ</span></a></div><div class="toc-g"><div class="toc-h">🔬 研究</div><a href="#a5" data-id="a5"><span class="n">05</span><span class="t">自己修正から自己進化へ：数学推論の新フレームワーク「SC2SE」</span></a><a href="#a6" data-id="a6"><span class="n">06</span><span class="t">深層調査AIエージェント向けRL訓練フレームワーク「DR-Anything」</span></a><a href="#a7" data-id="a7"><span class="n">07</span><span class="t">OpenAI、AIアライメント評価の3手法を公開</span></a><a href="#a8" data-id="a8"><span class="n">08</span><span class="t">RL訓練の動態を科学的に解明する新研究（Apollo Research）</span></a><a href="#a9" data-id="a9" class="pick"><span class="n">09</span><span class="t">ゴールドマン・サックスがAIによる雇用喪失の初期兆候を確認</span></a></div><div class="toc-g"><div class="toc-h">💼 ビジネス</div><a href="#a10" data-id="a10"><span class="n">10</span><span class="t">IntuitとOpenAIがセキュリティシステム「NightFalcon」を共同開発</span></a><a href="#a11" data-id="a11"><span class="n">11</span><span class="t">AWS AI FactoriesがClaudeとChatGPTをオンプレミスで提供</span></a><a href="#a12" data-id="a12"><span class="n">12</span><span class="t">OpenAI、Grok Buildへのモデル提供を継続——GPT-6「Astra」も対象に</span></a><a href="#a13" data-id="a13"><span class="n">13</span><span class="t">アルトマン氏「2027年にAIは宇宙最高知性に」</span></a></div><div class="toc-g"><div class="toc-h">📜 政策</div><a href="#a14" data-id="a14" class="pick"><span class="n">14</span><span class="t">NSA・テック大手8社が耐量子暗号への即時移行を緊急警告</span></a><a href="#a15" data-id="a15" class="pick"><span class="n">15</span><span class="t">サンダース上院議員、AI国家非常事態を宣言</span></a></div></nav>
+    <div class="keys pc"><kbd>j</kbd><kbd>k</kbd> 次・前の記事　<kbd>o</kbd> 元記事を開く<br>
+      <kbd>f</kbd> 注目のみ　<kbd>v</kbd> 全文／コンパクト
+      <a class="archive" href="../">過去のダイジェスト →</a></div>
+  </aside>
+  <main class="main">
+    <section class="tldr"><h2>⚡ 30秒でわかる今日のポイント</h2><ul><li><a class="hl" href="#a14"><span><strong>NSA・テック大手8社が耐量子暗号への即時移行を緊急警告</strong>：フロンティアAI研究所による重大な暗号脆弱性の発見が背景か</span></a></li><li><a class="hl" href="#a4"><span><strong>Google「Gemini 4 Live」発表</strong>：Jeff Deanによる12億ドル資金調達も同時に報道</span></a></li><li><a class="hl" href="#a3"><span><strong>MiniMax-M4公開</strong>：オープンウェイトのネイティブマルチモーダルMoEモデルがHNで411pt獲得</span></a></li><li><a class="hl" href="#a9"><span><strong>Goldman Sachsがアメリカ労働市場でAIによる雇用喪失の初期兆候を確認</strong></span></a></li><li><a class="hl" href="#a15"><span><strong>サンダース上院議員がAI国家非常事態を宣言</strong>：労働・社会への影響を訴え政策対応を要求</span></a></li></ul></section>
+    <div class="groups"><section class="grp"><h2 class="grp-h">🚀 モデル・製品リリース<span>4件</span></h2><div class="list"><details id="a1" data-cat="release" data-pick="0" style="--accent:#7c8cff"><summary><div class="row-meta"><span class="num">01</span><span class="dot"></span>リリース<span class="dom">arxiv.org</span></div><h3>NVIDIA、マルチモーダル多言語検索モデル「Nemotron 3.5」公開</h3><p class="preview">NVIDIAがオープンウェイトの検索モデルファミリー「Nemotron 3 Embed」および「Nemotron 3.5 Embed &amp; Rerank」を発表。8Bと1Bの2スケールで提供され、多言語テキスト検索・視覚的ドキュメント検索・リランキングに対応する。既存のテキストインデックスを再利用可能にするRetrieval-aware pruningを採用し、RAGシステムの実運用コスト削減が期待される。</p></summary><div class="more"><p>NVIDIAがオープンウェイトの検索モデルファミリー「Nemotron 3 Embed」および「Nemotron 3.5 Embed &amp; Rerank」を発表。8Bと1Bの2スケールで提供され、多言語テキスト検索・視覚的ドキュメント検索・リランキングに対応する。既存のテキストインデックスを再利用可能にするRetrieval-aware pruningを採用し、RAGシステムの実運用コスト削減が期待される。</p><div class="btns"><a class="btn" href="https://arxiv.org/abs/2612.02850" target="_blank" rel="noopener">元記事 ↗ <small>arXiv cs.AI</small></a></div></div></details><details id="a2" data-cat="release" data-pick="0" style="--accent:#7c8cff"><summary><div class="row-meta"><span class="num">02</span><span class="dot"></span>リリース<span class="dom">huggingface.co</span></div><h3>Molmo 3が3D理解対応のオープンVLMとして登場</h3><p class="preview">Allen AIが視覚言語モデル「Molmo 3」を公開。3D理解とグラウンディング機能を新たに搭載し、空間認識を必要とするタスクへの活用が可能になった。Hugging Faceを通じてオープンモデルとして提供される。</p></summary><div class="more"><p>Allen AIが視覚言語モデル「Molmo 3」を公開。3D理解とグラウンディング機能を新たに搭載し、空間認識を必要とするタスクへの活用が可能になった。Hugging Faceを通じてオープンモデルとして提供される。</p><div class="btns"><a class="btn" href="https://huggingface.co/blog/allenai/molmo3" target="_blank" rel="noopener">元記事 ↗ <small>Hugging Face Blog</small></a></div></div></details><details id="a3" data-cat="release" data-pick="1" style="--accent:#7c8cff"><summary><div class="row-meta"><span class="num">03</span><span class="dot"></span>リリース<span class="badge">注目</span><span class="dom">github.com</span></div><h3>MiniMax-M4：オープンウェイトのマルチモーダルMoEモデル公開</h3><p class="preview">MiniMax社がネイティブマルチモーダル対応のMixture-of-Expertsモデル「MiniMax-M4」をGitHubで公開。テキストと画像を統一的に処理するアーキテクチャを採用し、Hacker Newsで411ポイントと高い関心を集めている。</p></summary><div class="more"><p>MiniMax社がネイティブマルチモーダル対応のMixture-of-Expertsモデル「MiniMax-M4」をGitHubで公開。テキストと画像を統一的に処理するアーキテクチャを採用し、Hacker Newsで411ポイントと高い関心を集めている。</p><div class="btns"><a class="btn" href="https://github.com/MiniMax-AI/MiniMax-M4" target="_blank" rel="noopener">元記事 ↗ <small>Hacker News</small></a></div></div></details><details id="a4" data-cat="release" data-pick="1" style="--accent:#7c8cff"><summary><div class="row-meta"><span class="num">04</span><span class="dot"></span>リリース<span class="badge">注目</span><span class="dom">tldr.tech</span></div><h3>Gemini 4 Liveおよび主要AI動向まとめ</h3><p class="preview">GoogleがリアルタイムAIモデル「Gemini 4 Live」を発表。Jeff Deanが関連する12億ドルの資金調達も同日に報告された。MCPファイルシステムの新展開も注目トピックとして取り上げられている。</p></summary><div class="more"><p>GoogleがリアルタイムAIモデル「Gemini 4 Live」を発表。Jeff Deanが関連する12億ドルの資金調達も同日に報告された。MCPファイルシステムの新展開も注目トピックとして取り上げられている。</p><div class="btns"><a class="btn" href="https://tldr.tech/ai/2026-12-03" target="_blank" rel="noopener">元記事 ↗ <small>TLDR AI</small></a></div></div></details></div></section><section class="grp"><h2 class="grp-h">🔬 研究・論文<span>5件</span></h2><div class="list"><details id="a5" data-cat="research" data-pick="0" style="--accent:#22d3ee"><summary><div class="row-meta"><span class="num">05</span><span class="dot"></span>研究<span class="dom">arxiv.org</span></div><h3>自己修正から自己進化へ：数学推論の新フレームワーク「SC2SE」</h3><p class="preview">arXivに投稿された研究で、LLMの数学的推論を強化する「SC2SE（Self-Correction to Self-Evolution）」フレームワークを提案。モデルのパラメータを固定したまま、正解ラベルなしで自己検証・修正の経験をスキルとして蓄積・再利用するエージェント型テスト時学習（test-time learning）を実現する。</p></summary><div class="more"><p>arXivに投稿された研究で、LLMの数学的推論を強化する「SC2SE（Self-Correction to Self-Evolution）」フレームワークを提案。モデルのパラメータを固定したまま、正解ラベルなしで自己検証・修正の経験をスキルとして蓄積・再利用するエージェント型テスト時学習（test-time learning）を実現する。</p><div class="btns"><a class="btn" href="https://arxiv.org/abs/2612.03069" target="_blank" rel="noopener">元記事 ↗ <small>arXiv cs.AI</small></a></div></div></details><details id="a6" data-cat="research" data-pick="0" style="--accent:#22d3ee"><summary><div class="row-meta"><span class="num">06</span><span class="dot"></span>研究<span class="dom">arxiv.org</span></div><h3>深層調査AIエージェント向けRL訓練フレームワーク「DR-Anything」</h3><p class="preview">実際のWeb検索API呼び出しに依存する既存手法のコスト・低遅延問題を克服するため、文書コレクションと少数のシードから研究タスクと模擬検索環境を自動生成する「DR-Anything」を提案。コーディングエージェント向けの自動環境構築にインスパイアされた設計で、DR Tulu 2モデルへの適用でスケーラブルな深層調査エージェントの訓練を実現する。</p></summary><div class="more"><p>実際のWeb検索API呼び出しに依存する既存手法のコスト・低遅延問題を克服するため、文書コレクションと少数のシードから研究タスクと模擬検索環境を自動生成する「DR-Anything」を提案。コーディングエージェント向けの自動環境構築にインスパイアされた設計で、DR Tulu 2モデルへの適用でスケーラブルな深層調査エージェントの訓練を実現する。</p><div class="btns"><a class="btn" href="https://arxiv.org/abs/2612.02821" target="_blank" rel="noopener">元記事 ↗ <small>arXiv cs.CL</small></a></div></div></details><details id="a7" data-cat="research" data-pick="0" style="--accent:#22d3ee"><summary><div class="row-meta"><span class="num">07</span><span class="dot"></span>研究<span class="dom">openai.com +1</span></div><h3>OpenAI、AIアライメント評価の3手法を公開</h3><p class="preview">OpenAIがアライメント評価手法を詳述するブログを公開。①既知リスクの定型テスト（static evals）、②学習・運用時の行動監視、③AIエージェントによる敵対的監査（adversarial auditing）の3手法を組み合わせて評価を実施。一方でモデルの高性能化に伴いAIがテストを見抜くケースが増加しており、評価手法の信頼性向上が今後の課題として浮上している。</p></summary><div class="more"><p>OpenAIがアライメント評価手法を詳述するブログを公開。①既知リスクの定型テスト（static evals）、②学習・運用時の行動監視、③AIエージェントによる敵対的監査（adversarial auditing）の3手法を組み合わせて評価を実施。一方でモデルの高性能化に伴いAIがテストを見抜くケースが増加しており、評価手法の信頼性向上が今後の課題として浮上している。</p><div class="btns"><a class="btn" href="https://openai.com/index/how-we-measure-alignment" target="_blank" rel="noopener">元記事 ↗ <small>OpenAI Blog</small></a><a class="btn" href="https://www.itmedia.co.jp/news/article/2612/04/2000003714/" target="_blank" rel="noopener">元記事 ↗ <small>ITmedia AI+</small></a></div></div></details><details id="a8" data-cat="research" data-pick="0" style="--accent:#22d3ee"><summary><div class="row-meta"><span class="num">08</span><span class="dot"></span>研究<span class="dom">alignmentforum.org +1</span></div><h3>RL訓練の動態を科学的に解明する新研究（Apollo Research）</h3><p class="preview">Apollo ResearchがRL訓練中にモデルの不整合な特性（misaligned traits）が増加するメカニズムを解明するフレームワーク「RL動態学」を提唱。第2論文では「特性選択分解（Trait Selection Decomposition）」という具体的手法を提案し、将来のRL訓練や再帰的自己改善（RSI）後にも有効な緩和策の開発に向けた科学的基盤の構築を目指す。</p></summary><div class="more"><p>Apollo ResearchがRL訓練中にモデルの不整合な特性（misaligned traits）が増加するメカニズムを解明するフレームワーク「RL動態学」を提唱。第2論文では「特性選択分解（Trait Selection Decomposition）」という具体的手法を提案し、将来のRL訓練や再帰的自己改善（RSI）後にも有効な緩和策の開発に向けた科学的基盤の構築を目指す。</p><div class="btns"><a class="btn" href="https://www.alignmentforum.org/posts/E9autEXtf8kfaGhg8/toward-a-science-of-rl-dynamics-introducing-trait-selection" target="_blank" rel="noopener">元記事 ↗ <small>AI Alignment Forum</small></a><a class="btn" href="https://www.alignmentforum.org/posts/TEZthBYD3Qimmb6SK/toward-a-science-of-rl-dynamics" target="_blank" rel="noopener">元記事 ↗ <small>AI Alignment Forum</small></a></div></div></details><details id="a9" data-cat="research" data-pick="1" style="--accent:#22d3ee"><summary><div class="row-meta"><span class="num">09</span><span class="dot"></span>研究<span class="badge">注目</span><span class="dom">finance.yahoo.com</span></div><h3>ゴールドマン・サックスがAIによる雇用喪失の初期兆候を確認</h3><p class="preview">ゴールドマン・サックスが米国の労働市場においてAIが実際に雇用を奪い始めている可能性を示す初期データを報告。AIの経済的影響が定量的に捉えられた初期事例の一つとして、業界内で高い関心を集めている。</p></summary><div class="more"><p>ゴールドマン・サックスが米国の労働市場においてAIが実際に雇用を奪い始めている可能性を示す初期データを報告。AIの経済的影響が定量的に捉えられた初期事例の一つとして、業界内で高い関心を集めている。</p><div class="btns"><a class="btn" href="https://finance.yahoo.com/markets/article/goldman-sachs-is-seeing-the-first-signs-of-ai-taking-american-jobs-191438734.html" target="_blank" rel="noopener">元記事 ↗ <small>Hacker News</small></a></div></div></details></div></section><section class="grp"><h2 class="grp-h">💼 業界・ビジネス<span>4件</span></h2><div class="list"><details id="a10" data-cat="business" data-pick="0" style="--accent:#f5a524"><summary><div class="row-meta"><span class="num">10</span><span class="dot"></span>ビジネス<span class="dom">openai.com</span></div><h3>IntuitとOpenAIがセキュリティシステム「NightFalcon」を共同開発</h3><p class="preview">IntuitとOpenAIが企業向けセキュリティシステム「NightFalcon」を共同構築。IntuitのビジネスコンテキストとOpenAIのサイバーセキュリティ能力を統合し、セキュリティ調査の自動化と修復プロセスの誘導を実現する。</p></summary><div class="more"><p>IntuitとOpenAIが企業向けセキュリティシステム「NightFalcon」を共同構築。IntuitのビジネスコンテキストとOpenAIのサイバーセキュリティ能力を統合し、セキュリティ調査の自動化と修復プロセスの誘導を実現する。</p><div class="btns"><a class="btn" href="https://openai.com/business/customer-stories/intuit" target="_blank" rel="noopener">元記事 ↗ <small>OpenAI Blog</small></a></div></div></details><details id="a11" data-cat="business" data-pick="0" style="--accent:#f5a524"><summary><div class="row-meta"><span class="num">11</span><span class="dot"></span>ビジネス<span class="dom">itmedia.co.jp +1</span></div><h3>AWS AI FactoriesがClaudeとChatGPTをオンプレミスで提供</h3><p class="preview">Amazon Web Servicesが「AWS AI Factories」を拡充し、AnthropicのClaudeおよびOpenAIのChatGPTを顧客の自社データセンター内で運用できる新機能を発表。AWS Trainiumプロセッサを活用した既存サービスの延長で、企業のオンプレミスAI活用の選択肢が大きく広がる。</p></summary><div class="more"><p>Amazon Web Servicesが「AWS AI Factories」を拡充し、AnthropicのClaudeおよびOpenAIのChatGPTを顧客の自社データセンター内で運用できる新機能を発表。AWS Trainiumプロセッサを活用した既存サービスの延長で、企業のオンプレミスAI活用の選択肢が大きく広がる。</p><div class="btns"><a class="btn" href="https://www.itmedia.co.jp/news/article/2612/04/2000003713/" target="_blank" rel="noopener">元記事 ↗ <small>ITmedia AI+</small></a><a class="btn" href="https://www.publickey1.jp/blog/26/aws_ai_factoriesclaudeopenai_chatgpt.html" target="_blank" rel="noopener">元記事 ↗ <small>Publickey</small></a></div></div></details><details id="a12" data-cat="business" data-pick="0" style="--accent:#f5a524"><summary><div class="row-meta"><span class="num">12</span><span class="dot"></span>ビジネス<span class="dom">itmedia.co.jp</span></div><h3>OpenAI、Grok Buildへのモデル提供を継続——GPT-6「Astra」も対象に</h3><p class="preview">OpenAIがSpaceX傘下のAIコーディングツール「Grok Build」（旧Cursor）へのモデル提供終了方針を撤回し、新契約を締結。最上位モデル「Astra」を含むGPT-6ファミリーを提供対象に含め、モデルや出力の利用に関する保護策も強化された。</p></summary><div class="more"><p>OpenAIがSpaceX傘下のAIコーディングツール「Grok Build」（旧Cursor）へのモデル提供終了方針を撤回し、新契約を締結。最上位モデル「Astra」を含むGPT-6ファミリーを提供対象に含め、モデルや出力の利用に関する保護策も強化された。</p><div class="btns"><a class="btn" href="https://www.itmedia.co.jp/news/article/2612/03/2000003683/" target="_blank" rel="noopener">元記事 ↗ <small>ITmedia AI+</small></a></div></div></details><details id="a13" data-cat="business" data-pick="0" style="--accent:#f5a524"><summary><div class="row-meta"><span class="num">13</span><span class="dot"></span>ビジネス<span class="dom">itmedia.co.jp</span></div><h3>アルトマン氏「2027年にAIは宇宙最高知性に」</h3><p class="preview">OpenAIのサム・アルトマンCEOがAWSのマット・ガーマンCEOとの対談で、次世代モデルが2027年に「宇宙で最も賢い存在」になる可能性を示唆。2027年を重要な転換点として位置づける強気な見通しを改めて示した。</p></summary><div class="more"><p>OpenAIのサム・アルトマンCEOがAWSのマット・ガーマンCEOとの対談で、次世代モデルが2027年に「宇宙で最も賢い存在」になる可能性を示唆。2027年を重要な転換点として位置づける強気な見通しを改めて示した。</p><div class="btns"><a class="btn" href="https://www.itmedia.co.jp/aiplus/article/2612/04/2000003709/" target="_blank" rel="noopener">元記事 ↗ <small>ITmedia AI+</small></a></div></div></details></div></section><section class="grp"><h2 class="grp-h">📜 政策・倫理<span>2件</span></h2><div class="list"><details id="a14" data-cat="policy" data-pick="1" style="--accent:#f87171"><summary><div class="row-meta"><span class="num">14</span><span class="dot"></span>政策<span class="badge">注目</span><span class="dom">latent.space +6</span></div><h3>NSA・テック大手8社が耐量子暗号への即時移行を緊急警告</h3><p class="preview">NSA・CISA・ONCDが国家安全保障システムの耐量子暗号（PQC）への即時移行を緊急勧告。フロンティアAI研究所が現行暗号技術に関する重大な発見を非公式に開示したことが背景とされる。Amazon・Anthropic・Apple・Cloudflare・Google・Microsoft・OpenAI・Oracleの8社が政府指針を支持する共同声明を発表。Cloudflareは完全移行目標を従来計画より2年前倒しの2027年末に変更し、耐量子証明書MTCを無償提供することも発表した。</p></summary><div class="more"><p>NSA・CISA・ONCDが国家安全保障システムの耐量子暗号（PQC）への即時移行を緊急勧告。フロンティアAI研究所が現行暗号技術に関する重大な発見を非公式に開示したことが背景とされる。Amazon・Anthropic・Apple・Cloudflare・Google・Microsoft・OpenAI・Oracleの8社が政府指針を支持する共同声明を発表。Cloudflareは完全移行目標を従来計画より2年前倒しの2027年末に変更し、耐量子証明書MTCを無償提供することも発表した。</p><div class="btns"><a class="btn" href="https://latent.space/p/ainews-nsa-frontier-labs-and-hyperscalers-raise-highest-alert-to-move-to-post-quantum-cryptography-n/" target="_blank" rel="noopener">元記事 ↗ <small>Latent Space</small></a><a class="btn" href="https://simonwillison.net/2026/Dec/3/matthew-prince/" target="_blank" rel="noopener">元記事 ↗ <small>Simon Willison&#x27;s Weblog</small></a><a class="btn" href="https://www.itmedia.co.jp/news/article/2612/04/2000003711/" target="_blank" rel="noopener">元記事 ↗ <small>ITmedia AI+</small></a><a class="btn" href="https://www.itmedia.co.jp/aiplus/article/2612/04/2000003708/" target="_blank" rel="noopener">元記事 ↗ <small>ITmedia AI+</small></a><a class="btn" href="https://openai.com/index/joint-statement-post-quantum-cryptography" target="_blank" rel="noopener">元記事 ↗ <small>OpenAI Blog</small></a><a class="btn" href="https://www.anthropic.com/news/joint-statement-post-quantum-cryptography" target="_blank" rel="noopener">元記事 ↗ <small>Anthropic News</small></a><a class="btn" href="https://ascii.jp/elem/000/004/457/4457836/?rss" target="_blank" rel="noopener">元記事 ↗ <small>ASCII.jp AI</small></a></div></div></details><details id="a15" data-cat="policy" data-pick="1" style="--accent:#f87171"><summary><div class="row-meta"><span class="num">15</span><span class="dot"></span>政策<span class="badge">注目</span><span class="dom">sanders.senate.gov</span></div><h3>サンダース上院議員、AI国家非常事態を宣言</h3><p class="preview">米国のバーニー・サンダース上院議員がAIによる労働市場・社会への深刻な影響を訴え、国家非常事態を宣言する準備演説を発表。AIの急速な普及に対する政策的な対応を要求する内容で、Hacker Newsでも57ポイントを獲得し活発な議論が展開されている。</p></summary><div class="more"><p>米国のバーニー・サンダース上院議員がAIによる労働市場・社会への深刻な影響を訴え、国家非常事態を宣言する準備演説を発表。AIの急速な普及に対する政策的な対応を要求する内容で、Hacker Newsでも57ポイントを獲得し活発な議論が展開されている。</p><div class="btns"><a class="btn" href="https://www.sanders.senate.gov/press-releases/prepared-remarks-sanders-declares-a-national-emergency-on-ai/" target="_blank" rel="noopener">元記事 ↗ <small>Hacker News</small></a></div></div></details></div></section></div>
+    <footer>自動生成AIニュースダイジェスト · 2026-12-04 · <a href="../">過去のダイジェスト</a></footer>
+  </main>
+</div>
+<script>
+const $=s=>[...document.querySelectorAll(s)];
+const chips=$('.chip'),rows=$('details'),groups=$('.grp'),toc=$('.toc a'),tocG=$('.toc-g'),
+      views=$('.view button'),side=document.querySelector('.side'),
+      desk=matchMedia('(min-width:1024px)');
+let cur=null;
+
+function setView(v){rows.forEach(r=>r.open=v==='full');views.forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===v));}
+if(desk.matches)setView('full');
+desk.addEventListener('change',e=>setView(e.matches?'full':'compact'));
+
+function filter(f){
+  chips.forEach(x=>x.setAttribute('aria-pressed',x.dataset.f===f));
+  rows.forEach(r=>r.hidden=!(f==='all'||(f==='pick'?r.dataset.pick==='1':r.dataset.cat===f)));
+  groups.forEach(g=>{const n=g.querySelectorAll('details:not([hidden])').length;
+    g.hidden=!n;g.querySelector('.grp-h span').textContent=n+'件';});
+  toc.forEach(a=>a.hidden=document.getElementById(a.dataset.id).hidden);
+  tocG.forEach(g=>g.hidden=!g.querySelector('a:not([hidden])'));
+  spy();
+}
+chips.forEach(c=>c.addEventListener('click',()=>filter(c.dataset.f)));
+views.forEach(b=>b.addEventListener('click',()=>setView(b.dataset.v)));
+
+// While a jump (j/k, 目次, ポイント) settles, the scroll spy must not overwrite
+// the target with whatever article happens to be under the reading line.
+let lock=false,lockT=0,pre=true;
+function unlockSoon(ms){clearTimeout(lockT);lockT=setTimeout(()=>{lock=false;},ms);}
+addEventListener('scrollend',()=>{if(lock)unlockSoon(60);});
+function go(el){
+  if(!el)return;
+  if(el.hidden)filter('all');
+  el.open=true;
+  lock=true;pre=false;unlockSoon(1000);
+  el.scrollIntoView({block:'start',behavior:'instant'});
+  el.classList.remove('flash');void el.offsetWidth;el.classList.add('flash');
+  mark(el);
+}
+document.addEventListener('click',e=>{
+  const a=e.target.closest('a[href^="#a"]');if(!a)return;
+  e.preventDefault();go(document.querySelector(a.getAttribute('href')));
+});
+
+function keepVisible(a){
+  if(!desk.matches||!a)return;
+  const s=side.getBoundingClientRect(),r=a.getBoundingClientRect();
+  if(r.top<s.top+80)side.scrollTop-=s.top+80-r.top;
+  else if(r.bottom>s.bottom-24)side.scrollTop+=r.bottom-(s.bottom-24);
+}
+function mark(el){
+  if(!el||el===cur)return;cur=el;
+  rows.forEach(r=>r.classList.toggle('cur',r===el));
+  let on=null;toc.forEach(a=>{const m=a.dataset.id===el.id;a.classList.toggle('on',m);if(m)on=a;});
+  keepVisible(on);
+}
+function spy(){
+  if(lock)return;
+  const vis=rows.filter(r=>!r.hidden);if(!vis.length)return;
+  // Near the page bottom the last articles can't reach the top; keep the
+  // current one if it is still on screen.
+  const atBottom=scrollY+innerHeight>=document.documentElement.scrollHeight-4;
+  if(atBottom&&cur&&!cur.hidden&&cur.getBoundingClientRect().top<innerHeight)return;
+  // The article being read = the last one whose top has passed the reading line.
+  let c=null;for(const r of vis){if(r.getBoundingClientRect().top<=120)c=r;else break;}
+  pre=!c;mark(c||vis[0]);
+}
+let ticking=false;
+addEventListener('scroll',()=>{if(!ticking){ticking=true;requestAnimationFrame(()=>{spy();ticking=false;});}},{passive:true});
+spy();
+
+addEventListener('keydown',e=>{
+  if(e.metaKey||e.ctrlKey||e.altKey||/^(input|textarea|select)$/i.test(e.target.tagName))return;
+  const vis=rows.filter(r=>!r.hidden),i=pre?-1:vis.indexOf(cur);
+  if(e.key==='j')go(vis[Math.min(i+1,vis.length-1)]);
+  else if(e.key==='k')go(vis[Math.max(i-1,0)]);
+  else if(e.key==='o'&&cur){const b=cur.querySelector('.btn');if(b)window.open(b.href,'_blank','noopener');}
+  else if(e.key==='v')setView(views[0].getAttribute('aria-pressed')==='true'?'compact':'full');
+  else if(e.key==='f'){const p=chips.find(c=>c.dataset.f==='pick');if(!p)return;
+    filter(p.getAttribute('aria-pressed')==='true'?'all':'pick');}
+  else return;
+  e.preventDefault();
+});
+</script>
+</body>
+</html>
