@@ -1,0 +1,247 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AIニュースダイジェスト 2026-12-07</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+JP:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f3f5f9;--card:#fff;--ink:#0f172a;--ink2:#334155;--muted:#64748b;--line:#e3e8ef;
+  --brand:#4f46e5;--brand-soft:#eef0ff;--pick:#e11d48;--pick-soft:#ffe9ee;
+  --font:"Inter","Noto Sans JP",system-ui,-apple-system,"Hiragino Kaku Gothic ProN",Meiryo,sans-serif}
+@media (prefers-color-scheme:dark){:root{--bg:#0a0f1c;--card:#111827;--ink:#e7ebf3;--ink2:#c3cad8;
+  --muted:#8c98ad;--line:#1f2937;--brand:#8b93ff;--brand-soft:#1b1f3d;--pick:#fb7185;--pick-soft:#3a1420}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);line-height:1.75;
+  -webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+
+/* ---- phone-first: sidebar and main dissolve into one column ---- */
+.layout{display:flex;flex-direction:column;max-width:720px;margin:0 auto;padding:0 16px 80px}
+.side,.main{display:contents}
+.hd{order:0;padding:28px 2px 14px}
+.tldr{order:1}
+.chips{order:2}
+.groups{order:3}
+footer{order:4}
+.pc{display:none!important}
+
+.brand{display:flex;align-items:center;gap:8px;font-size:12px;font-weight:700;letter-spacing:.12em;color:var(--brand)}
+.brand i{width:8px;height:8px;border-radius:50%;background:var(--brand)}
+.hd h1{font-size:26px;line-height:1.35;margin:8px 0 4px;font-weight:800}
+.meta{font-size:13px;color:var(--muted)}
+
+.tldr{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 18px 8px;
+  box-shadow:0 1px 2px rgba(15,23,42,.04)}
+.tldr h2{font-size:13px;margin:0 0 6px;color:var(--brand);letter-spacing:.06em}
+.tldr ul{list-style:none;margin:0;padding:0}
+.tldr li{border-top:1px solid var(--line)}
+.tldr li:first-child{border-top:0}
+.hl{display:grid;grid-template-columns:22px 1fr;gap:6px;padding:9px 0;font-size:14.5px;line-height:1.65}
+.hl::before{content:"";width:16px;height:16px;margin-top:4px;border-radius:50%;
+  background:var(--brand-soft) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4.5 8.2l2.2 2.2 4.8-4.8' fill='none' stroke='%236366f1' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/16px no-repeat}
+a.hl:hover strong{color:var(--brand)}
+
+.chips{position:sticky;top:0;z-index:5;display:flex;gap:8px;overflow-x:auto;margin:10px -16px 0;
+  padding:14px 16px;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);
+  scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit;
+  font-size:13px;font-weight:600;padding:6px 12px;border-radius:999px;cursor:pointer}
+.chip b{font-weight:600;color:var(--muted);margin-left:4px}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--card);border-color:var(--ink)}
+.chip[aria-pressed=true] b{color:inherit;opacity:.7}
+.chip.pick[aria-pressed=true]{background:var(--pick);border-color:var(--pick);color:#fff}
+
+.grp{margin-top:18px}
+.grp[hidden]{display:none}
+.grp-h{display:flex;align-items:baseline;gap:8px;margin:0 2px 10px;font-size:15px;font-weight:800}
+.grp-h span{font-size:12px;font-weight:600;color:var(--muted)}
+.list{display:grid;gap:10px}
+details{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;
+  scroll-margin-top:72px;transition:border-color .2s,box-shadow .2s}
+details[hidden]{display:none}
+summary{list-style:none;cursor:pointer;padding:14px 16px;display:grid;gap:6px}
+summary::-webkit-details-marker{display:none}
+.row-meta{display:flex;align-items:center;gap:8px;font-size:11.5px;font-weight:700;color:var(--muted)}
+.num{font-variant-numeric:tabular-nums;color:var(--muted);font-weight:600}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--accent)}
+.badge{color:var(--pick);background:var(--pick-soft);padding:1px 7px;border-radius:6px;font-size:11px}
+.row-meta .dom{margin-left:auto;font-weight:500}
+summary h3{margin:0;font-size:16px;line-height:1.5;font-weight:700}
+.preview{margin:0;font-size:13.5px;color:var(--muted);display:-webkit-box;-webkit-line-clamp:2;
+  -webkit-box-orient:vertical;overflow:hidden}
+details[open] .preview{display:none}
+.more{padding:0 16px 16px}
+.more p{margin:0 0 14px;font-size:14.5px;color:var(--ink2)}
+.btns{display:flex;flex-wrap:wrap;gap:8px}
+.btn{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:600;padding:8px 12px;
+  border-radius:10px;background:var(--brand-soft);color:var(--brand);transition:filter .15s}
+.btn:hover{filter:brightness(.95)}
+.btn small{font-weight:500;opacity:.8}
+details.flash{animation:flash 1.4s ease-out}
+@keyframes flash{0%,30%{border-color:var(--brand);box-shadow:0 0 0 4px var(--brand-soft)}}
+footer{margin-top:40px;text-align:center;font-size:12px;color:var(--muted)}
+footer a{text-decoration:underline;text-underline-offset:3px}
+
+/* ---- PC: sticky sidebar + reading column ---- */
+@media (min-width:1024px){
+  .layout{display:grid;grid-template-columns:288px minmax(0,1fr);gap:0 56px;max-width:1200px;
+    padding:0 40px 96px;align-items:start}
+  .side{display:flex;flex-direction:column;gap:22px;position:sticky;top:0;max-height:100vh;
+    overflow-y:auto;padding:40px 6px 28px 0;scrollbar-width:thin;scrollbar-color:var(--line) transparent}
+  .main{display:block;padding-top:40px;max-width:800px}
+  .hd,.tldr,.chips,.groups,footer{order:0}
+  .pc{display:block!important}
+  .view.pc{display:flex!important}
+  .hd{padding:0}
+  .hd h1{font-size:24px}
+  .side-h{font-size:11px;font-weight:700;letter-spacing:.1em;color:var(--muted);margin:0 0 8px}
+  .chips{position:static;flex-wrap:wrap;overflow:visible;margin:0;padding:0;background:none;
+    backdrop-filter:none;gap:6px}
+  .chip{font-size:12.5px;padding:5px 11px}
+
+  .view{gap:3px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:3px}
+  .view button{flex:1;border:0;background:none;font:inherit;font-size:12.5px;font-weight:600;
+    color:var(--muted);padding:6px 8px;border-radius:7px;cursor:pointer}
+  .view button[aria-pressed=true]{background:var(--brand-soft);color:var(--brand)}
+
+  .toc-g[hidden]{display:none}
+  .toc-h{display:flex;align-items:center;gap:6px;font-size:11.5px;font-weight:700;color:var(--muted);
+    margin:12px 0 2px 8px}
+  .toc-g:first-of-type .toc-h{margin-top:0}
+  .toc a{display:grid;grid-template-columns:24px 1fr;padding:5px 8px;border-radius:8px;font-size:13px;
+    line-height:1.5;color:var(--ink2);transition:background .15s,color .15s}
+  .toc a[hidden]{display:none}
+  .toc a .n{font-size:11px;font-variant-numeric:tabular-nums;color:var(--muted);padding-top:2px}
+  .toc a.pick .t::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;
+    background:var(--pick);margin:0 6px 2px 0;vertical-align:middle}
+  .toc a:hover{background:var(--card)}
+  .toc a.on{background:var(--brand-soft);color:var(--brand);font-weight:600}
+  .toc a.on .n{color:var(--brand)}
+
+  .keys{font-size:11.5px;color:var(--muted);line-height:2.1;border-top:1px solid var(--line);padding-top:14px}
+  kbd{font:inherit;font-size:11px;font-weight:600;color:var(--ink);background:var(--card);
+    border:1px solid var(--line);border-bottom-width:2px;border-radius:5px;padding:0 6px;margin-right:2px}
+  .archive{display:block;margin-top:10px;font-size:12.5px;font-weight:600;color:var(--brand)}
+
+  .tldr{padding:22px 26px 10px;border-radius:18px}
+  .tldr h2{font-size:13.5px}
+  .hl{font-size:15px;padding:10px 0}
+  .grp{margin-top:40px}
+  .grp-h{font-size:18px;margin-bottom:14px}
+  .list{gap:14px}
+  details{scroll-margin-top:28px;border-radius:16px}
+  summary{padding:22px 28px 6px;gap:8px}
+  details:not([open]) summary{padding-bottom:20px}
+  summary h3{font-size:19.5px;line-height:1.55}
+  .more{padding:4px 28px 24px}
+  .more p{font-size:15.5px;line-height:1.95;max-width:42em;margin-bottom:18px}
+  details.cur{border-color:color-mix(in srgb,var(--brand) 40%,var(--line))}
+  footer{text-align:left}
+}
+</style>
+</head>
+<body>
+<div class="layout">
+  <aside class="side">
+    <div class="hd"><div class="brand"><i></i>AI NEWS BRIEFING</div>
+      <h1>AIニュースダイジェスト</h1><div class="meta">2026.12.07（月） · 14トピック · 約5分</div></div>
+    <nav class="chips"><button class="chip" data-f="all" aria-pressed="true">すべて<b>14</b></button><button class="chip pick" data-f="pick" aria-pressed="false">注目<b>5</b></button><button class="chip" data-f="release" aria-pressed="false">🚀 リリース<b>5</b></button><button class="chip" data-f="research" aria-pressed="false">🔬 研究<b>4</b></button><button class="chip" data-f="business" aria-pressed="false">💼 ビジネス<b>3</b></button><button class="chip" data-f="policy" aria-pressed="false">📜 政策<b>2</b></button></nav>
+    <div class="view pc"><button data-v="full" aria-pressed="true">全文</button>
+      <button data-v="compact" aria-pressed="false">コンパクト</button></div>
+    <nav class="toc pc"><div class="side-h">目次</div><div class="toc-g"><div class="toc-h">🚀 リリース</div><a href="#a1" data-id="a1" class="pick"><span class="n">01</span><span class="t">MiniMax、2.74T MoEモデル「M4」をオープンウェイトで公開</span></a><a href="#a2" data-id="a2"><span class="n">02</span><span class="t">Alibaba、Qwen4-35B-A3Bをオープンウェイトで公開</span></a><a href="#a3" data-id="a3"><span class="n">03</span><span class="t">Google、医療向けオープンモデル「MedGemma 2」公開</span></a><a href="#a4" data-id="a4"><span class="n">04</span><span class="t">Amazon、テキスト入力対応の時系列モデル「Chronos-3」を公開</span></a><a href="#a5" data-id="a5"><span class="n">05</span><span class="t">Mistral AI、車両衝突シミュレーション基盤モデル「Crashtral」公開</span></a></div><div class="toc-g"><div class="toc-h">🔬 研究</div><a href="#a6" data-id="a6"><span class="n">06</span><span class="t">AIが楕円曲線暗号(ECC)への攻撃手法を「再発見」、NSAが2015年に把握か</span></a><a href="#a7" data-id="a7"><span class="n">07</span><span class="t">FrontierCS 2：論文著者のコードを超えなければ合格できないベンチマーク</span></a><a href="#a8" data-id="a8"><span class="n">08</span><span class="t">AnthropicがClaudeの事前学習損失曲線を公開</span></a><a href="#a9" data-id="a9"><span class="n">09</span><span class="t">IDC：AIエージェントの成果を分けるのは「モデル性能」ではない</span></a></div><div class="toc-g"><div class="toc-h">💼 ビジネス</div><a href="#a10" data-id="a10" class="pick"><span class="n">10</span><span class="t">CognitionとBasetenが同日に巨額資金調達</span></a><a href="#a11" data-id="a11"><span class="n">11</span><span class="t">AnthropicらがAIサービス企業「Ode」に15億ドル出資</span></a><a href="#a12" data-id="a12" class="pick"><span class="n">12</span><span class="t">AWS re:Invent 2026の主要発表まとめ</span></a></div><div class="toc-g"><div class="toc-h">📜 政策</div><a href="#a13" data-id="a13" class="pick"><span class="n">13</span><span class="t">OpenAI・Anthropicが暗号脆弱性を共同発表、ポスト量子暗号への移行を勧告</span></a><a href="#a14" data-id="a14" class="pick"><span class="n">14</span><span class="t">Claude Codeの設定ファイル経由で認証情報が1122件のリポジトリで漏えい</span></a></div></nav>
+    <div class="keys pc"><kbd>j</kbd><kbd>k</kbd> 次・前の記事　<kbd>o</kbd> 元記事を開く<br>
+      <kbd>f</kbd> 注目のみ　<kbd>v</kbd> 全文／コンパクト
+      <a class="archive" href="../">過去のダイジェスト →</a></div>
+  </aside>
+  <main class="main">
+    <section class="tldr"><h2>⚡ 30秒でわかる今日のポイント</h2><ul><li><a class="hl" href="#a13"><span>🔐 <strong>OpenAI・Anthropicが暗号技術の重大な脆弱性を共同発表</strong>、NSAもポスト量子暗号への移行を勧告</span></a></li><li><a class="hl" href="#a1"><span>🤖 <strong>MiniMax M4（2.74Tパラメータ）・Qwen4-35B・MedGemma 2・Crashtral</strong>など大型モデルリリースが相次ぐ</span></a></li><li><a class="hl" href="#a10"><span>💰 <strong>CognitionとBasetenが同日に巨額調達</strong>（Cognition評価額780億ドル、Baseten評価額300億ドル）</span></a></li><li><a class="hl" href="#a14"><span>🛡️ <strong>Claude Codeの設定ファイル経由で認証情報が1122件のリポジトリで漏えい</strong>、AIエージェントのセキュリティ問題が顕在化</span></a></li><li><a class="hl" href="#a12"><span>☁️ <strong>AWS re:Invent 2026</strong>でAIエージェント向けポリシー検証サービス「Greenlight」など多数のAI関連発表</span></a></li></ul></section>
+    <div class="groups"><section class="grp"><h2 class="grp-h">🚀 モデル・製品リリース<span>5件</span></h2><div class="list"><details id="a1" data-cat="release" data-pick="1" style="--accent:#7c8cff"><summary><div class="row-meta"><span class="num">01</span><span class="dot"></span>リリース<span class="badge">注目</span><span class="dom">marktechpost.com</span></div><h3>MiniMax、2.74T MoEモデル「M4」をオープンウェイトで公開</h3><p class="preview">総パラメータ数2.74T、トークンあたりアクティブ66BのMoEモデル「MiniMax M4」がリリースされた。コンテキスト長は100万トークンに対応し、HBMの少ないHuawei Ascend 950DTなどのアクセラレータでの動作を最適化。KVキャッシュのSSD保存もサポートする。評価した30ベンチマーク中27項目でオープンウェイトモデル最高スコアを達成したとしており、API価格は入力$0.80・出力$3.10/1Mトークン。</p></summary><div class="more"><p>総パラメータ数2.74T、トークンあたりアクティブ66BのMoEモデル「MiniMax M4」がリリースされた。コンテキスト長は100万トークンに対応し、HBMの少ないHuawei Ascend 950DTなどのアクセラレータでの動作を最適化。KVキャッシュのSSD保存もサポートする。評価した30ベンチマーク中27項目でオープンウェイトモデル最高スコアを達成したとしており、API価格は入力$0.80・出力$3.10/1Mトークン。</p><div class="btns"><a class="btn" href="https://www.marktechpost.com/2026/12/03/minimax-m4-open-weight-2-74t-moe-model/" target="_blank" rel="noopener">元記事 ↗ <small>MarkTechPost AI</small></a></div></div></details><details id="a2" data-cat="release" data-pick="0" style="--accent:#7c8cff"><summary><div class="row-meta"><span class="num">02</span><span class="dot"></span>リリース<span class="dom">marktechpost.com +1</span></div><h3>Alibaba、Qwen4-35B-A3Bをオープンウェイトで公開</h3><p class="preview">Qwen4ファミリー初のオープンウェイトモデル「Qwen4-35B-A3B」が登場。MoEアーキテクチャでトークンあたり約3Bを活性化し、テキスト・画像・動画のマルチモーダルに対応。ネイティブコンテキスト長は100万トークン、4ビット量子化で24GB GPUやMac上でも動作可能。Apache 2.0ライセンスで公開されている。</p></summary><div class="more"><p>Qwen4ファミリー初のオープンウェイトモデル「Qwen4-35B-A3B」が登場。MoEアーキテクチャでトークンあたり約3Bを活性化し、テキスト・画像・動画のマルチモーダルに対応。ネイティブコンテキスト長は100万トークン、4ビット量子化で24GB GPUやMac上でも動作可能。Apache 2.0ライセンスで公開されている。</p><div class="btns"><a class="btn" href="https://www.marktechpost.com/2026/12/04/alibaba-qwen4-35b-a3b-open-weight-moe-1m-context/" target="_blank" rel="noopener">元記事 ↗ <small>MarkTechPost AI</small></a><a class="btn" href="https://huggingface.co/blog/qwen4" target="_blank" rel="noopener">元記事 ↗ <small>Hugging Face Blog</small></a></div></div></details><details id="a3" data-cat="release" data-pick="0" style="--accent:#7c8cff"><summary><div class="row-meta"><span class="num">03</span><span class="dot"></span>リリース<span class="dom">marktechpost.com</span></div><h3>Google、医療向けオープンモデル「MedGemma 2」公開</h3><p class="preview">Gemma 4をベースとした医療特化モデル。臨床テキスト・画像・診療記録の読み取りとツール呼び出し機能を備え、サーバー向け26B MoEモデルとモバイル向けE4Bモデルの2サイズで提供される。FHIRレコードクエリや根拠付き回答生成などエージェント型医療ワークフローへの活用を想定している。</p></summary><div class="more"><p>Gemma 4をベースとした医療特化モデル。臨床テキスト・画像・診療記録の読み取りとツール呼び出し機能を備え、サーバー向け26B MoEモデルとモバイル向けE4Bモデルの2サイズで提供される。FHIRレコードクエリや根拠付き回答生成などエージェント型医療ワークフローへの活用を想定している。</p><div class="btns"><a class="btn" href="https://www.marktechpost.com/2026/12/04/google-medgemma-2-open-medical-model/" target="_blank" rel="noopener">元記事 ↗ <small>MarkTechPost AI</small></a></div></div></details><details id="a4" data-cat="release" data-pick="0" style="--accent:#7c8cff"><summary><div class="row-meta"><span class="num">04</span><span class="dot"></span>リリース<span class="dom">marktechpost.com</span></div><h3>Amazon、テキスト入力対応の時系列モデル「Chronos-3」を公開</h3><p class="preview">Amazonの時系列基盤モデル第3世代。自然言語テキストによるゼロショット予測（例：「イースター休暇」というノートが電力需要予測に反映）が可能になった。Tiny(25M)〜Large(1.5B)の5サイズ展開で最大32,768ステップのコンテキストをサポート。Apache 2.0ライセンスで公開。</p></summary><div class="more"><p>Amazonの時系列基盤モデル第3世代。自然言語テキストによるゼロショット予測（例：「イースター休暇」というノートが電力需要予測に反映）が可能になった。Tiny(25M)〜Large(1.5B)の5サイズ展開で最大32,768ステップのコンテキストをサポート。Apache 2.0ライセンスで公開。</p><div class="btns"><a class="btn" href="https://www.marktechpost.com/2026/12/05/amazon-chronos-3-time-series-foundation-model/" target="_blank" rel="noopener">元記事 ↗ <small>MarkTechPost AI</small></a></div></div></details><details id="a5" data-cat="release" data-pick="0" style="--accent:#7c8cff"><summary><div class="row-meta"><span class="num">05</span><span class="dot"></span>リリース<span class="dom">marktechpost.com</span></div><h3>Mistral AI、車両衝突シミュレーション基盤モデル「Crashtral」公開</h3><p class="preview">Mistral初の物理基盤モデル。車両の正面衝突時の変形を予測するモデルで、29M（S）・358M（M）・1.5B（L）の3バリアントを提供。多車種データで学習した単一モデルが車種別専門モデルを上回る性能を示し、CAEチームのファインチューニングに必要な高コストなソルバー実行回数を大幅削減できる。</p></summary><div class="more"><p>Mistral初の物理基盤モデル。車両の正面衝突時の変形を予測するモデルで、29M（S）・358M（M）・1.5B（L）の3バリアントを提供。多車種データで学習した単一モデルが車種別専門モデルを上回る性能を示し、CAEチームのファインチューニングに必要な高コストなソルバー実行回数を大幅削減できる。</p><div class="btns"><a class="btn" href="https://www.marktechpost.com/2026/12/04/mistral-crashtral-crash-simulation-foundation-model/" target="_blank" rel="noopener">元記事 ↗ <small>MarkTechPost AI</small></a></div></div></details></div></section><section class="grp"><h2 class="grp-h">🔬 研究・論文<span>4件</span></h2><div class="list"><details id="a6" data-cat="research" data-pick="0" style="--accent:#22d3ee"><summary><div class="row-meta"><span class="num">06</span><span class="dot"></span>研究<span class="dom">an.dywa.ng</span></div><h3>AIが楕円曲線暗号(ECC)への攻撃手法を「再発見」、NSAが2015年に把握か</h3><p class="preview">AIが楕円曲線暗号（ECC）に対する攻撃手法を独立して導出したと報告されており、NSAが2015年時点で同様の攻撃を既に認識していた可能性が浮上している。AIが独立して暗号解析上の重要な脆弱性を発見できることを示す事例として、セキュリティ研究コミュニティで大きな議論を呼んでいる（HN: 995ポイント・677コメント）。</p></summary><div class="more"><p>AIが楕円曲線暗号（ECC）に対する攻撃手法を独立して導出したと報告されており、NSAが2015年時点で同様の攻撃を既に認識していた可能性が浮上している。AIが独立して暗号解析上の重要な脆弱性を発見できることを示す事例として、セキュリティ研究コミュニティで大きな議論を呼んでいる（HN: 995ポイント・677コメント）。</p><div class="btns"><a class="btn" href="https://an.dywa.ng/ecc.html" target="_blank" rel="noopener">元記事 ↗ <small>Hacker News</small></a></div></div></details><details id="a7" data-cat="research" data-pick="0" style="--accent:#22d3ee"><summary><div class="row-meta"><span class="num">07</span><span class="dot"></span>研究<span class="dom">bair.berkeley.edu</span></div><h3>FrontierCS 2：論文著者のコードを超えなければ合格できないベンチマーク</h3><p class="preview">BerkeleyのBAIRが発表した研究開発ベンチマーク。CS分野13領域48タスクで構成され、公開論文の主要貢献部分をリポジトリから削除しAIエージェントに再実装させる独自方式を採用。エージェントの実装が著者コードを上回る場合のみ合格とする高難度設計で、ML systems・HPC・データベース・暗号・ロボティクスなどが対象領域。各タスクの制限時間は5時間。</p></summary><div class="more"><p>BerkeleyのBAIRが発表した研究開発ベンチマーク。CS分野13領域48タスクで構成され、公開論文の主要貢献部分をリポジトリから削除しAIエージェントに再実装させる独自方式を採用。エージェントの実装が著者コードを上回る場合のみ合格とする高難度設計で、ML systems・HPC・データベース・暗号・ロボティクスなどが対象領域。各タスクの制限時間は5時間。</p><div class="btns"><a class="btn" href="https://bair.berkeley.edu/blog/2026/12/03/fcs2/" target="_blank" rel="noopener">元記事 ↗ <small>BAIR Berkeley</small></a></div></div></details><details id="a8" data-cat="research" data-pick="0" style="--accent:#22d3ee"><summary><div class="row-meta"><span class="num">08</span><span class="dot"></span>研究<span class="dom">latent.space</span></div><h3>AnthropicがClaudeの事前学習損失曲線を公開</h3><p class="preview">Jared Kaplan氏がClaude 1〜未公開内部モデル3つを含む事前学習損失曲線を公表。OpenAIおよびMAI（Microsoft AI）に続く形での公開となり、各社のスケーリング則の進捗比較が可能になった。独自コードベース使用のため同一スケールでの比較は困難だが「十分近い」とされている。同社は事前学習損失への過度な固執には慎重な姿勢も示している。</p></summary><div class="more"><p>Jared Kaplan氏がClaude 1〜未公開内部モデル3つを含む事前学習損失曲線を公表。OpenAIおよびMAI（Microsoft AI）に続く形での公開となり、各社のスケーリング則の進捗比較が可能になった。独自コードベース使用のため同一スケールでの比較は困難だが「十分近い」とされている。同社は事前学習損失への過度な固執には慎重な姿勢も示している。</p><div class="btns"><a class="btn" href="https://latent.space/p/ainews-anthropic-joins-openai-and-mai-to-shows-its-pretraining-curve/" target="_blank" rel="noopener">元記事 ↗ <small>Latent Space</small></a></div></div></details><details id="a9" data-cat="research" data-pick="0" style="--accent:#22d3ee"><summary><div class="row-meta"><span class="num">09</span><span class="dot"></span>研究<span class="dom">itmedia.co.jp</span></div><h3>IDC：AIエージェントの成果を分けるのは「モデル性能」ではない</h3><p class="preview">IDCのアナリストがAWS re:Inventの63件の発表を分析し、AIエージェントの成果を左右するのはモデルの性能や新しい半導体ではないと指摘。AIエージェントに不足しているのは「能力」以外の別の要素であるという見解が注目されている。</p></summary><div class="more"><p>IDCのアナリストがAWS re:Inventの63件の発表を分析し、AIエージェントの成果を左右するのはモデルの性能や新しい半導体ではないと指摘。AIエージェントに不足しているのは「能力」以外の別の要素であるという見解が注目されている。</p><div class="btns"><a class="btn" href="https://www.itmedia.co.jp/enterprise/articles/2612/04/news083.html" target="_blank" rel="noopener">元記事 ↗ <small>ITmedia AI+</small></a></div></div></details></div></section><section class="grp"><h2 class="grp-h">💼 業界・ビジネス<span>3件</span></h2><div class="list"><details id="a10" data-cat="business" data-pick="1" style="--accent:#f5a524"><summary><div class="row-meta"><span class="num">10</span><span class="dot"></span>ビジネス<span class="badge">注目</span><span class="dom">latent.space +1</span></div><h3>CognitionとBasetenが同日に巨額資金調達</h3><p class="preview">AIコーディングエージェント企業Cognitionが評価額780億ドルで30億ドル超を調達、MLインフラ企業のBasetenも評価額300億ドルで30億ドルを調達した。BasetenはCanva、Coinbase、Datadog、HubSpot、Cognitionなど有力企業を顧客に持つ。同日複数のデカコーン級ラウンドが発表される異例の事態となった。</p></summary><div class="more"><p>AIコーディングエージェント企業Cognitionが評価額780億ドルで30億ドル超を調達、MLインフラ企業のBasetenも評価額300億ドルで30億ドルを調達した。BasetenはCanva、Coinbase、Datadog、HubSpot、Cognitionなど有力企業を顧客に持つ。同日複数のデカコーン級ラウンドが発表される異例の事態となった。</p><div class="btns"><a class="btn" href="https://latent.space/p/ainews-bots-drive-cognition-to-78b-baseten-at-30b-bots-are-hot/" target="_blank" rel="noopener">元記事 ↗ <small>Latent Space</small></a><a class="btn" href="https://tldr.tech/ai/2026-12-04" target="_blank" rel="noopener">元記事 ↗ <small>TLDR AI</small></a></div></div></details><details id="a11" data-cat="business" data-pick="0" style="--accent:#f5a524"><summary><div class="row-meta"><span class="num">11</span><span class="dot"></span>ビジネス<span class="dom">latent.space</span></div><h3>AnthropicらがAIサービス企業「Ode」に15億ドル出資</h3><p class="preview">Anthropic・Blackstone・Hellman &amp; Friedmanが計15億ドルをOde（旧Fractional AI）に投資。OdeはAnthropicのAIサービス事業パートナーに選定され、AIによるコスト低下を活かして兆ドル規模のサービスビジネス構築を目指す。CTOのEddie Siegel氏らが構想の詳細を語っている。</p></summary><div class="more"><p>Anthropic・Blackstone・Hellman &amp; Friedmanが計15億ドルをOde（旧Fractional AI）に投資。OdeはAnthropicのAIサービス事業パートナーに選定され、AIによるコスト低下を活かして兆ドル規模のサービスビジネス構築を目指す。CTOのEddie Siegel氏らが構想の詳細を語っている。</p><div class="btns"><a class="btn" href="https://latent.space/p/inside-ode-with-anthropic-s-1-5b-ai-services-bet-eddie-siegel-hugh-wimberly/" target="_blank" rel="noopener">元記事 ↗ <small>Latent Space</small></a></div></div></details><details id="a12" data-cat="business" data-pick="1" style="--accent:#f5a524"><summary><div class="row-meta"><span class="num">12</span><span class="dot"></span>ビジネス<span class="badge">注目</span><span class="dom">infoq.com +2</span></div><h3>AWS re:Invent 2026の主要発表まとめ</h3><p class="preview">11月30日〜12月4日にラスベガスで開催。新しい基盤モデルの導入、AIエージェント構築・管理サービスのプレビュー、AIワークロード向け新インフラのリリースが行われ、AIが発表の中心を担った。AWSがAIエージェント向けポリシー検証サービス「Greenlight」をプレビュー公開し（ドキュメント・トレース情報からルールを自動生成し、自動推論でポリシーを形式検証する）、エージェントガバナンス基盤としての整備が進んでいる。</p></summary><div class="more"><p>11月30日〜12月4日にラスベガスで開催。新しい基盤モデルの導入、AIエージェント構築・管理サービスのプレビュー、AIワークロード向け新インフラのリリースが行われ、AIが発表の中心を担った。AWSがAIエージェント向けポリシー検証サービス「Greenlight」をプレビュー公開し（ドキュメント・トレース情報からルールを自動生成し、自動推論でポリシーを形式検証する）、エージェントガバナンス基盤としての整備が進んでいる。</p><div class="btns"><a class="btn" href="https://www.infoq.com/news/2026/12/aws-reinvent-2026-highlights/?utm_campaign=infoq_content&amp;utm_source=infoq&amp;utm_medium=feed&amp;utm_term=AI%2C+ML+%26+Data+Engineering" target="_blank" rel="noopener">元記事 ↗ <small>InfoQ AI/ML/Data Eng</small></a><a class="btn" href="https://www.infoq.com/news/2026/12/aws-greenlight-agents/?utm_campaign=infoq_content&amp;utm_source=infoq&amp;utm_medium=feed&amp;utm_term=AI%2C+ML+%26+Data+Engineering" target="_blank" rel="noopener">元記事 ↗ <small>InfoQ AI/ML/Data Eng</small></a><a class="btn" href="https://www.infoq.com/news/2026/12/azure-horizondb-postgresql-ga/?utm_campaign=infoq_content&amp;utm_source=infoq&amp;utm_medium=feed&amp;utm_term=AI%2C+ML+%26+Data+Engineering" target="_blank" rel="noopener">元記事 ↗ <small>InfoQ AI/ML/Data Eng</small></a></div></div></details></div></section><section class="grp"><h2 class="grp-h">📜 政策・倫理<span>2件</span></h2><div class="list"><details id="a13" data-cat="policy" data-pick="1" style="--accent:#f87171"><summary><div class="row-meta"><span class="num">13</span><span class="dot"></span>政策<span class="badge">注目</span><span class="dom">openai.com +2</span></div><h3>OpenAI・Anthropicが暗号脆弱性を共同発表、ポスト量子暗号への移行を勧告</h3><p class="preview">OpenAIとAnthropicが未公開モデルのテスト中にインターネットを保護する暗号技術（楕円曲線暗号等）の数学的脆弱性を独自に発見したと共同声明を発表。NSAも勧告を発表し、現行の暗号システムの安全性が従来想定より短期間で失われる可能性を示した。NISTのポスト量子暗号標準には影響なく、公衆への即時の脅威ではないとしているが、両社はポスト量子暗号への移行加速を強く支持している。</p></summary><div class="more"><p>OpenAIとAnthropicが未公開モデルのテスト中にインターネットを保護する暗号技術（楕円曲線暗号等）の数学的脆弱性を独自に発見したと共同声明を発表。NSAも勧告を発表し、現行の暗号システムの安全性が従来想定より短期間で失われる可能性を示した。NISTのポスト量子暗号標準には影響なく、公衆への即時の脅威ではないとしているが、両社はポスト量子暗号への移行加速を強く支持している。</p><div class="btns"><a class="btn" href="https://openai.com/index/joint-statement-recent-advances-cryptography" target="_blank" rel="noopener">元記事 ↗ <small>OpenAI Blog</small></a><a class="btn" href="https://simonwillison.net/2026/Dec/5/joint-statement-from-openai-and-anthropic/" target="_blank" rel="noopener">元記事 ↗ <small>Simon Willison&#x27;s Weblog</small></a><a class="btn" href="https://thezvi.substack.com/p/ai-makes-breakthroughs-in-cryptography" target="_blank" rel="noopener">元記事 ↗ <small>Don&#x27;t Worry About the Vase (Zvi)</small></a></div></div></details><details id="a14" data-cat="policy" data-pick="1" style="--accent:#f87171"><summary><div class="row-meta"><span class="num">14</span><span class="dot"></span>政策<span class="badge">注目</span><span class="dom">atmarkit.itmedia.co.jp</span></div><h3>Claude Codeの設定ファイル経由で認証情報が1122件のリポジトリで漏えい</h3><p class="preview">AIコーディングエージェント「Claude Code」の設定ファイル・作業履歴・プロンプトに残存した認証情報が、公開GitHubリポジトリ1122件で漏えいしていたことが判明。「今後確認しない」などのエージェント設定が意図せず機密情報をリポジトリに含める原因となっており、AIエージェントへ渡す認証情報の取り扱いとリスク管理の見直しが急務となっている。</p></summary><div class="more"><p>AIコーディングエージェント「Claude Code」の設定ファイル・作業履歴・プロンプトに残存した認証情報が、公開GitHubリポジトリ1122件で漏えいしていたことが判明。「今後確認しない」などのエージェント設定が意図せず機密情報をリポジトリに含める原因となっており、AIエージェントへ渡す認証情報の取り扱いとリスク管理の見直しが急務となっている。</p><div class="btns"><a class="btn" href="https://atmarkit.itmedia.co.jp/ait/articles/2612/07/news009.html" target="_blank" rel="noopener">元記事 ↗ <small>ITmedia AI+</small></a></div></div></details></div></section></div>
+    <footer>自動生成AIニュースダイジェスト · 2026-12-07 · <a href="../">過去のダイジェスト</a></footer>
+  </main>
+</div>
+<script>
+const $=s=>[...document.querySelectorAll(s)];
+const chips=$('.chip'),rows=$('details'),groups=$('.grp'),toc=$('.toc a'),tocG=$('.toc-g'),
+      views=$('.view button'),side=document.querySelector('.side'),
+      desk=matchMedia('(min-width:1024px)');
+let cur=null;
+
+function setView(v){rows.forEach(r=>r.open=v==='full');views.forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===v));}
+if(desk.matches)setView('full');
+desk.addEventListener('change',e=>setView(e.matches?'full':'compact'));
+
+function filter(f){
+  chips.forEach(x=>x.setAttribute('aria-pressed',x.dataset.f===f));
+  rows.forEach(r=>r.hidden=!(f==='all'||(f==='pick'?r.dataset.pick==='1':r.dataset.cat===f)));
+  groups.forEach(g=>{const n=g.querySelectorAll('details:not([hidden])').length;
+    g.hidden=!n;g.querySelector('.grp-h span').textContent=n+'件';});
+  toc.forEach(a=>a.hidden=document.getElementById(a.dataset.id).hidden);
+  tocG.forEach(g=>g.hidden=!g.querySelector('a:not([hidden])'));
+  spy();
+}
+chips.forEach(c=>c.addEventListener('click',()=>filter(c.dataset.f)));
+views.forEach(b=>b.addEventListener('click',()=>setView(b.dataset.v)));
+
+// While a jump (j/k, 目次, ポイント) settles, the scroll spy must not overwrite
+// the target with whatever article happens to be under the reading line.
+let lock=false,lockT=0,pre=true;
+function unlockSoon(ms){clearTimeout(lockT);lockT=setTimeout(()=>{lock=false;},ms);}
+addEventListener('scrollend',()=>{if(lock)unlockSoon(60);});
+function go(el){
+  if(!el)return;
+  if(el.hidden)filter('all');
+  el.open=true;
+  lock=true;pre=false;unlockSoon(1000);
+  el.scrollIntoView({block:'start',behavior:'instant'});
+  el.classList.remove('flash');void el.offsetWidth;el.classList.add('flash');
+  mark(el);
+}
+document.addEventListener('click',e=>{
+  const a=e.target.closest('a[href^="#a"]');if(!a)return;
+  e.preventDefault();go(document.querySelector(a.getAttribute('href')));
+});
+
+function keepVisible(a){
+  if(!desk.matches||!a)return;
+  const s=side.getBoundingClientRect(),r=a.getBoundingClientRect();
+  if(r.top<s.top+80)side.scrollTop-=s.top+80-r.top;
+  else if(r.bottom>s.bottom-24)side.scrollTop+=r.bottom-(s.bottom-24);
+}
+function mark(el){
+  if(!el||el===cur)return;cur=el;
+  rows.forEach(r=>r.classList.toggle('cur',r===el));
+  let on=null;toc.forEach(a=>{const m=a.dataset.id===el.id;a.classList.toggle('on',m);if(m)on=a;});
+  keepVisible(on);
+}
+function spy(){
+  if(lock)return;
+  const vis=rows.filter(r=>!r.hidden);if(!vis.length)return;
+  // Near the page bottom the last articles can't reach the top; keep the
+  // current one if it is still on screen.
+  const atBottom=scrollY+innerHeight>=document.documentElement.scrollHeight-4;
+  if(atBottom&&cur&&!cur.hidden&&cur.getBoundingClientRect().top<innerHeight)return;
+  // The article being read = the last one whose top has passed the reading line.
+  let c=null;for(const r of vis){if(r.getBoundingClientRect().top<=120)c=r;else break;}
+  pre=!c;mark(c||vis[0]);
+}
+let ticking=false;
+addEventListener('scroll',()=>{if(!ticking){ticking=true;requestAnimationFrame(()=>{spy();ticking=false;});}},{passive:true});
+spy();
+
+addEventListener('keydown',e=>{
+  if(e.metaKey||e.ctrlKey||e.altKey||/^(input|textarea|select)$/i.test(e.target.tagName))return;
+  const vis=rows.filter(r=>!r.hidden),i=pre?-1:vis.indexOf(cur);
+  if(e.key==='j')go(vis[Math.min(i+1,vis.length-1)]);
+  else if(e.key==='k')go(vis[Math.max(i-1,0)]);
+  else if(e.key==='o'&&cur){const b=cur.querySelector('.btn');if(b)window.open(b.href,'_blank','noopener');}
+  else if(e.key==='v')setView(views[0].getAttribute('aria-pressed')==='true'?'compact':'full');
+  else if(e.key==='f'){const p=chips.find(c=>c.dataset.f==='pick');if(!p)return;
+    filter(p.getAttribute('aria-pressed')==='true'?'all':'pick');}
+  else return;
+  e.preventDefault();
+});
+</script>
+</body>
+</html>
